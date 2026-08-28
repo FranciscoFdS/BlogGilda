@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POP. — Moda é política</title>
+<link rel="icon" href="./fotosGilda/Pop.png">
+<link rel="icon" type="image/png" href="caminho-da-sua-imagem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @view-transition { navigation: auto; }
+  ::view-transition { animation-duration: 0.4s; }
+
+  :root {
+    --black: #070707;
+    --white: #f7f7f2;
+    --pink:  #ff2bd6;
+    --green: #39ff14;
+    --gray:  #9a9a9a;
+    --nav-h: 78px;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family:'Inter',sans-serif;
+    background:var(--black); color:var(--white);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4 { font-family:'Unbounded',sans-serif; }
+
+  /* ── NAV ── */
+  nav {
+    position:fixed; top:0; left:0; width:100%;
+    height:var(--nav-h);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 6vw;
+    background:rgba(7,7,7,.92);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    z-index:1000;
+  }
+  .logo { font-family:'Unbounded',sans-serif; font-weight:800; font-size:1.3rem; color:var(--white); text-decoration:none; }
+  .logo span { color:var(--pink); }
+  .nav-links { display:flex; gap:38px; list-style:none; }
+  .nav-links a {
+    text-decoration:none; font-weight:600; font-size:.78rem;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--white);
+    position:relative; padding:8px 2px; transition:color .25s;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; left:0; bottom:2px;
+    height:3px; width:0; background:var(--pink);
+    transition:width .3s ease; border-radius:2px;
+  }
+  .nav-links a.active { color:var(--pink); }
+  .nav-links a.active::after { width:100%; }
+  .burger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px; }
+  .burger span { width:26px; height:3px; background:var(--white); border-radius:2px; transition:.3s; }
+  .burger.open span:nth-child(1) { transform:translateY(8px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity:0; }
+  .burger.open span:nth-child(3) { transform:translateY(-8px) rotate(-45deg); }
+
+  /* ── BARRA DE PROGRESSO ── */
+  .reading-progress {
+    position:fixed; top:var(--nav-h); left:0;
+    width:0%; height:3px;
+    background:var(--green); z-index:999;
+    transition:width .1s linear;
+  }
+
+  /* ── HERO IMERSIVO ── */
+  .report-hero {
+    width:100%; height:96vh;
+    position:relative;
+    display:flex; align-items:flex-end;
+    overflow:hidden;
+    padding-top:var(--nav-h);
+  }
+  .report-hero-bg {
+    position:absolute; inset:0;
+    object-fit:cover; width:100%; height:100%;
+    display:block; filter:brightness(.4);
+  }
+  /* sem foto: adicione a classe .no-photo ao .report-hero */
+  .report-hero.no-photo {
+    height:62vh;
+    background:var(--black);
+    border-bottom:4px solid var(--green);
+  }
+  .report-hero-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(
+      to top,
+      rgba(7,7,7,.95) 0%,
+      rgba(7,7,7,.5)  45%,
+      transparent     100%
+    );
+  }
+  .report-hero-content {
+    position:relative; z-index:2;
+    width:100%; padding:0 8vw 60px;
+    max-width:980px;
+  }
+  .report-tag {
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.68rem; font-weight:800;
+    letter-spacing:.22em; text-transform:uppercase;
+    color:var(--black); background:var(--green);
+    padding:5px 14px; border-radius:4px; margin-bottom:22px;
+  }
+  .report-hero-content h1 {
+    font-size:clamp(2rem,5.5vw,4.4rem);
+    font-weight:900; line-height:1.05;
+    color:var(--white); margin-bottom:20px; max-width:840px;
+  }
+  .report-subtitle {
+    font-size:clamp(1rem,1.8vw,1.3rem);
+    line-height:1.55; color:rgba(247,247,242,.72);
+    max-width:600px; margin-bottom:28px;
+  }
+  .report-meta {
+    display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+  }
+  .report-author {
+    display:flex; align-items:center; gap:10px;
+    font-size:.82rem; font-weight:700; color:var(--white);
+  }
+  .report-author .av {
+    width:36px; height:36px; border-radius:50%;
+    border:2px solid var(--green);
+    background:var(--pink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Unbounded',sans-serif; font-weight:800;
+    font-size:.68rem; color:var(--black); flex:none;
+  }
+  .report-meta-sep { width:1px; height:24px; background:rgba(255,255,255,.2); }
+  .report-date { font-size:.72rem; color:rgba(255,255,255,.5); letter-spacing:.06em; }
+  .report-read { font-size:.72rem; color:var(--green); font-weight:700; letter-spacing:.04em; }
+
+  /* ── CORPO DA REPORTAGEM ── */
+  .report-body {
+    max-width:720px;
+    margin:0 auto;
+    padding:56px 7vw 80px;
+  }
+
+  .report-text {
+    font-size:1.08rem; line-height:1.85; color:#ccccc8;
+  }
+  .report-text p { margin-bottom:1.6em; }
+  .report-text em  { color:var(--white); font-style:italic; }
+  .report-text strong, .report-text b { color:var(--white); font-weight:700; }
+
+  /* drop cap automático no primeiro parágrafo */
+  .report-text > p:first-child::first-letter {
+    font-family:'Unbounded',sans-serif; font-weight:900;
+    font-size:4.6rem; line-height:.82;
+    float:left; margin-right:12px; color:var(--green);
+  }
+
+  /* ── CITAÇÃO DE PERSONAGEM ──
+     Uso: <blockquote class="report-quote">
+            <p>fala do entrevistado</p>
+            <cite>Nome, cargo</cite>
+          </blockquote>                          */
+  .report-quote {
+    position:relative;
+    padding:32px 32px 32px 0; margin:44px 0; border:none;
+  }
+  .report-quote::before {
+    content:'\201C';
+    font-family:'Unbounded',sans-serif; font-weight:900;
+    font-size:5rem; line-height:1; color:var(--pink);
+    position:absolute; top:-10px; left:-14px; opacity:.7;
+  }
+  .report-quote p {
+    font-family:'Unbounded',sans-serif;
+    font-size:clamp(1.1rem,2.4vw,1.4rem);
+    font-weight:700; line-height:1.4; color:var(--white);
+    margin-bottom:14px; padding-left:34px;
+  }
+  .report-quote cite {
+    display:block; padding-left:34px;
+    font-family:'Inter',sans-serif; font-size:.78rem;
+    font-weight:600; font-style:normal;
+    color:var(--pink); letter-spacing:.08em; text-transform:uppercase;
+  }
+
+  /* ── DADO / DESTAQUE NUMÉRICO ──
+     Uso: <div class="data-highlight">
+            <span class="num">68%</span>
+            <span class="desc">dos jovens...</span>
+          </div>                                 */
+  .data-highlight {
+    background:var(--white); color:var(--black);
+    border-radius:16px; border:3px solid var(--black);
+    box-shadow:7px 7px 0 var(--green);
+    padding:28px 32px; margin:40px 0;
+    display:flex; align-items:center; gap:22px;
+  }
+  .data-highlight .num {
+    font-family:'Unbounded',sans-serif; font-weight:900;
+    font-size:clamp(2.4rem,5vw,3.6rem);
+    color:var(--pink); line-height:1; flex:none;
+  }
+  .data-highlight .desc {
+    font-size:.92rem; line-height:1.55; color:#333; font-weight:500;
+  }
+
+  /* ── IMAGENS ──
+     .img-sangrada  → ocupa toda a largura da tela
+     .img-corpo     → dentro do container, bordas arredondadas
+     .img-aside     → flutua à direita com texto ao lado
+     .img-galeria   → grade de 3 colunas
+     Todas aceitam <figcaption>                  */
+  .img-sangrada {
+    width:calc(100% + 14vw); margin:52px -7vw;
+  }
+  .img-sangrada img {
+    width:100%; max-height:580px; object-fit:cover; display:block;
+  }
+  .img-corpo { margin:40px 0; }
+  .img-corpo img {
+    width:100%; border-radius:14px;
+    border:2.5px solid rgba(255,255,255,.1);
+    object-fit:cover; display:block; max-height:480px;
+  }
+  .img-aside { float:right; width:44%; margin:6px 0 20px 28px; clear:right; }
+  .img-aside img {
+    width:100%; border-radius:10px;
+    border:2.5px solid rgba(255,255,255,.1); object-fit:cover;
+  }
+  .img-galeria {
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:6px; margin:44px 0;
+  }
+  .img-galeria figure { margin:0; }
+  .img-galeria img {
+    width:100%; aspect-ratio:1/1; object-fit:cover; display:block;
+    transition:filter .3s;
+  }
+  .img-galeria img:hover { filter:brightness(1.12); }
+
+  /* captions */
+  .img-sangrada figcaption, .img-corpo figcaption,
+  .img-aside figcaption, .img-galeria figcaption {
+    font-size:.7rem; color:var(--gray);
+    text-align:center; margin-top:8px;
+    font-style:italic; line-height:1.5;
+  }
+
+  /* ── CAIXA DE CONTEXTO ──
+     Uso: <aside class="context-box">
+            <h4>Saiba mais</h4>
+            <p>texto de aprofundamento</p>
+          </aside>                               */
+  .context-box {
+    border:2px solid rgba(255,255,255,.12);
+    border-left:5px solid var(--pink);
+    border-radius:0 12px 12px 0;
+    padding:22px 24px; margin:40px 0;
+    background:rgba(255,43,214,.04);
+  }
+  .context-box h4 {
+    font-size:.78rem; font-weight:800;
+    color:var(--pink); letter-spacing:.1em;
+    text-transform:uppercase; margin-bottom:10px;
+  }
+  .context-box p {
+    font-size:.88rem; line-height:1.65; color:#bbb; margin-bottom:0;
+  }
+
+  /* ── DIVISOR ── */
+  .report-divider {
+    display:flex; align-items:center; gap:16px; margin:50px 0;
+    font-family:'Unbounded',sans-serif; font-size:.68rem;
+    font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--green);
+  }
+  .report-divider::before, .report-divider::after {
+    content:''; flex:1; height:2px; background:rgba(255,255,255,.08);
+  }
+
+  /* ── FICHA TÉCNICA ── */
+  .report-credits {
+    margin-top:60px; padding-top:28px;
+    border-top:2px solid rgba(255,255,255,.08);
+    display:flex; flex-wrap:wrap; gap:18px;
+  }
+  .credit-item { flex:1 1 180px; }
+  .credit-label {
+    font-size:.64rem; font-weight:700;
+    letter-spacing:.16em; text-transform:uppercase;
+    color:var(--green); margin-bottom:4px; display:block;
+  }
+  .credit-name { font-size:.82rem; color:var(--white); font-weight:600; }
+
+  /* ── RESPONSIVO ── */
+  @media(max-width:900px) {
+    .img-sangrada { width:calc(100% + 12vw); margin:44px -6vw; }
+    .img-galeria { grid-template-columns:repeat(2,1fr); }
+    .data-highlight { flex-direction:column; text-align:center; gap:10px; }
+  }
+  @media(max-width:768px) {
+    .nav-links {
+      position:fixed; top:var(--nav-h); right:-100%; width:70%;
+      height:calc(100vh - var(--nav-h)); background:var(--black);
+      flex-direction:column; gap:0; padding:30px 8vw;
+      transition:right .35s ease; border-left:1px solid rgba(255,255,255,.08);
+    }
+    .nav-links.open { right:0; }
+    .nav-links a { padding:16px 0; font-size:.85rem; display:block; }
+    .burger { display:flex; }
+    .report-hero { height:75vh; }
+    .report-hero-content { padding:0 6vw 44px; }
+    .img-aside { float:none; width:100%; margin:24px 0; }
+    .img-galeria { grid-template-columns:1fr; }
+    .report-quote p { font-size:1.05rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="reading-progress" id="readProgress"></div>
+
+<nav>
+  <a href="index.html" class="logo">POP<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#sobre">About us</a></li>
+    <li><a href="noticias.html">Notícias</a></li>
+    <li><a href="reportagem.html" class="active">Reportagem</a></li>
+    <li><a href="pagina-nova.html">Livre</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO — com foto de capa
+     Se não tiver foto: adicione .no-photo ao .report-hero
+     e apague o <img class="report-hero-bg">
+═══════════════════════════════════════════ -->
+<header class="report-hero">
+  <img class="report-hero-bg" src="[URL-DA-FOTO-DE-CAPA]" alt="[DESCRIÇÃO DA IMAGEM]">
+  <div class="report-hero-overlay"></div>
+
+  <div class="report-hero-content">
+    <span class="report-tag">EDITORIA — Moda / Política/ Historia</span>
+
+    <h1>A MODA É POLÍTICA</h1>
+
+    <p class="report-subtitle">Mais do que um pedaço de tecido, a roupa pode ser um manifesto de identidade e resistência. </p>
+
+    <div class="report-meta">
+      <div class="report-author">
+        <div class="av">AJ</div><!-- iniciais -->
+        Ana Julia Ferreira Salgado
+      </div>
+      <div class="report-meta-sep"></div>
+      <span class="report-date">[22 de agosto de 2026]</span>
+     <span class="report-read">⏱ <span id="timer">0:00</span> na página</span
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     CORPO DA REPORTAGEM
+═══════════════════════════════════════════ -->
+<main class="report-body">
+  <div class="report-text">
+
+    <!-- Drop cap automático no primeiro parágrafo -->
+    <p>Cerca de 1,3 milhão de empregos diretos, R$203,9 bilhões movimentados e até 10% das emissões globais de carbono: a moda está longe de ser apenas desfile na passarela. Ao longo da história, roupas, cabelos e acessórios foram usados como instrumentos de identidade, resistência e protesto político. Nos Estados Unidos, por exemplo, a estética dos Panteras Negras foi símbolo de resistência e orgulho negro. Já o movimento feminista contra os concursos de beleza, como o Miss América de 1968, questionou a objetificação da mulher e a imposição de padrões de beleza. Ao abrir o seu guarda-roupa e escolher qualquer roupa, saiba que não é apenas um pedaço de tecido que usará, mas também uma forma de expressar valores, identidade e posicionamento. É nesse sentido que a moda ocupa um espaço nas relações sociais e de poder, impactando a vida individual e coletiva.
+</p>
+
+    <p>De maneira ampla, sem restringir ao conceito de governo, a política pode ser entendida como um conjunto de atividades humanas voltadas para a organização da sociedade, prática de poder, controle e garantia de direitos. Assim, práticas relacionadas a esse conjunto podem assumir caráter político, sem estar diretamente ligado ao Estado.
+</p>
+
+    <!-- IMAGEM SANGRADA (ocupa tela toda)
+    <figure class="img-sangrada">
+      <img src="[URL]" alt="[DESCRIÇÃO]">
+      <figcaption>[LEGENDA — crédito: Nome/Fonte]</figcaption>
+    </figure>
+    -->
+
+    <p>Paralelamente, a moda, como reflexo da sociedade, acompanha as transformações sociais e também pode ser usada, de forma consciente ou não, para distinguir grupos e classes. No cotidiano, roupas, marcas e acessórios frequentemente influenciam a maneira como uma pessoa é percebida: alguém pode ser associado à pobreza, à classe média ou à riqueza apenas por sua aparência. Essa relação não é recente. Um exemplo são as leis suntuárias, presentes em diferentes sociedades e especialmente difundidas na Idade Média e no Renascimento. Essas leis controlavam o consumo de roupas, alimentos e bens de luxo, chegando a determinar quem podia usar determinados tecidos, cores ou adornos. Dessa forma, a aparência também funcionava como uma maneira de manter visíveis as hierarquias sociais.
+</p>
+
+    <!-- CITAÇÃO DE PERSONAGEM
+    <blockquote class="report-quote">
+      <p>[FALA DO ENTREVISTADO]</p>
+      <cite>[Nome, cargo/contexto]</cite>
+    </blockquote>
+    -->
+
+    <p>Essa lógica, porém, não se limita às roupas. Em diferentes períodos históricos, a aparência do corpo e a alimentação também estiveram relacionadas à posição social. Em sociedades nas quais a comida era escassa, ter acesso a uma alimentação abundante podia representar riqueza e prestígio, enquanto a falta de alimentos estava associada à pobreza. Com a industrialização e a produção em larga escala, a relação entre alimentação, corpo e classe se tornou mais complexa. Atualmente, determinados padrões de beleza e hábitos alimentares ainda são associados ao status social. Um exemplo desse debate ocorreu quando Maya Massafera afirmou que pessoas da elite e ligadas à moda seriam “apaixonadas por magreza”, declaração que gerou repercussão justamente por relacionar um padrão estético à classe social. Assim, até aquilo que se come, a forma como o corpo é cuidado e os padrões estéticos valorizados podem revelar desigualdades sociais.
+</p>
+
+    <!-- IMAGEM COM TEXTO AO LADO (flutua à direita)
+    <figure class="img-aside">
+      <img src="[URL]" alt="[DESCRIÇÃO]">
+      <figcaption>[LEGENDA]</figcaption>
+    </figure>
+    -->
+
+    <p>Em outra perspectiva   a moda é um manifesto, uma forma de comunicação para denunciar problemas políticos e sociais. Em setembro de 1971,  a estilista brasileira Zuzu Angel  realizou um desfile-protesto em Nova York, usando um vestido longo preto e um cinto com 100 crucifixos para denunciar a violência e o desaparecimento do seu filho, Stuart Angel, morto pela ditadura militar. Nesse contexto, a roupa é o reflexo do luto, memória e consciência política. Outro exemplo, é o movimento punk, uma contracultura que surgiu em meados da década de 1970, utilizou a música, a aparência e o comportamento para questionar normas sociais e estruturas de poder. Jaquetas de couro, calças rasgadas, metais, cabelos e maquiagens chamativas passaram a fazer parte dessa identidade. Assim, a forma de vestir também pode funcionar como denúncia, crítica e expressão de opiniões que muitas vezes são silenciadas. </p>
+
+    <p>Em outra análise, os diferentes estilos de roupa, de forma simples, refletem a época e o ambiente que estão inseridos. Por exemplo, durante as guerras, as vestimentas tendem a ser mais simples e funcionais por causa da escassez de matérias, enquanto, em momentos de prosperidade, elas tendem a ficar mais luxuosas. Com base nisso, a moda não está separada da sociedade; pelo contrário, ela acompanha suas transformações e pode revelar as condições econômicas, culturais e políticas de cada período. A moda é a consequência da sociedade. Por isso, quando determinadas roupas são consideradas inadequadas, vulgares ou aceitáveis, elas também carregam um significado social. 
+</p>
+
+    <!-- DADO / DESTAQUE NUMÉRICO
+    <div class="data-highlight">
+      <span class="num">[00%]</span>
+      <span class="desc">[Texto explicando o que esse número representa.]</span>
+    </div>
+    -->
+
+    <!-- DIVISOR TEMÁTICO (separa capítulos da reportagem)
+    <div class="report-divider">[NOME DO CAPÍTULO]</div>
+    -->
+
+    <p>Além disso, a moda também funciona como uma forma de expressar quem somos e como nos sentimos em diferentes situações. Em casa, por exemplo, é comum escolher roupas confortáveis, como um pijama; já em uma igreja, uma pessoa pode optar por uma vestimenta mais discreta. Em uma entrevista de emprego ou reunião profissional, roupas formais podem transmitir seriedade e profissionalismo. Dessa forma, mesmo sem perceber, adaptamos nossas vestimentas ao ambiente e à mensagem que queremos transmitir. A roupa, portanto, não apenas cobre o corpo, mas também comunica identidade e posição social. </p>
+
+    <!-- CAIXA DE CONTEXTO / APROFUNDAMENTO
+    <aside class="context-box">
+      <h4>[Título da caixa — ex: Saiba mais / Contexto / O que diz a lei]</h4>
+      <p>[Texto de aprofundamento, dado extra ou explicação técnica.]</p>
+    </aside>
+    -->
+
+    <p>Em contrapartida, o capitalismo e o consumismo também podem se apropriar da moda para ditar aparências, criar padrões e estimular a necessidade de pertencimento e a FOMO (Fear of missing out), isto é, o medo de ficar de fora das tendências. Rótulos como “brega”, “saturado” e “cringe” podem ser usados para definir o que é considerado aceitável ou ultrapassado em determinado momento. Com isso, movimentos únicos que nasceram como formas de resistência, como os Panteras Negras, o punk e o movimento hippie, são transformados em produtos. A mesma moda que permite a expressão individual está sendo transformada em faturamento, muitas vezes perdendo a essência e o significado, sendo considerada por muitos como “fútil”. Por isso, discutir a moda também significa questionar quem define, o que devemos vestir, consumir e considerar bonito. </p>
+
+    <!-- GALERIA DE IMAGENS (3 colunas)
+    <div class="img-galeria">
+      <figure><img src="[URL-1]" alt="[DESC]"><figcaption>[legenda 1]</figcaption></figure>
+      <figure><img src="[URL-2]" alt="[DESC]"><figcaption>[legenda 2]</figcaption></figure>
+      <figure><img src="[URL-3]" alt="[DESC]"><figcaption>[legenda 3]</figcaption></figure>
+    </div>
+    -->
+
+    <p>Portanto, a moda, além de ser um fenômeno social, também é política, pois transmite mensagens, expressa posicionamentos, organiza grupos e participa das relações de poder presentes na sociedade. Uma roupa pode representar identidade, resistência, pertencimento ou até mesmo desigualdade. No fim, vestir-se parece uma escolha individual, mas também pode carregar significados construídos coletivamente. Afinal, qual discurso você escolhe vestir todos os dias? 
+</p>
+
+  </div><!-- .report-text -->
+
+  <!-- FICHA TÉCNICA (apague se não precisar) -->
+  <div class="report-credits">
+    <div class="credit-item">
+      <span class="credit-label">Texto</span>
+      <span class="credit-name">Ana Julia Ferreira Salgado</span>
+    </div>
+    <div class="credit-item">
+      <span class="credit-label">Edição</span>
+      <span class="credit-name">Ana Julia Ferreira Salgado</span>
+    </div>
+    <div class="credit-item">
+      <span class="credit-label">Fotos</span>
+      <span class="credit-name">Francisco Antunes dos Santos Junior</span>
+    </div>
+    <div class="credit-item">
+      <span class="credit-label">Arte</span>
+      <span class="credit-name">Francisco Antunes dos Santos Junior</span>
+    </div>
+  </div>
+
+</main><!-- .report-body -->
+
+<script>
+  // Barra de progresso de leitura
+  const bar = document.getElementById('readProgress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    bar.style.width = pct + '%';
+  });
+
+  // Nav burger
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-links a').forEach(l => {
+    l.addEventListener('click', () => {
+      burger.classList.remove('open');
+      navLinks.classList.remove('open');
+    });
+  });
+   let segundos = 0;
+  let pausado = false;
+  const timer = document.getElementById('timer');
+
+  setInterval(() => {
+    if (!pausado) {
+      segundos++;
+      const m = Math.floor(segundos / 60);
+      const s = String(segundos % 60).padStart(2, '0');
+      timer.textContent = `${m}:${s}`;
+    }
+  }, 1000);
+
+  // pausa quando a aba perde o foco
+  document.addEventListener('visibilitychange', () => {
+    pausado = document.hidden;
+  });
+</script>
+</body>
+</html>

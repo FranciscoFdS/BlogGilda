@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POP.
+</title>
+<link rel="icon" href="./fotosGilda/Pop.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @view-transition { navigation: auto; }
+  ::view-transition { animation-duration: 0.4s; }
+
+  :root {
+    --black: #070707;
+    --white: #f7f7f2;
+    --pink:  #ff2bd6;
+    --green: #39ff14;
+    --gray:  #9a9a9a;
+    --nav-h: 78px;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  body { font-family:'Inter',sans-serif; background:var(--black); color:var(--white); overflow-x:hidden; 
+}
+  p{text-align: justify;}
+  h1,h2,h3,h4 { font-family:'Unbounded',sans-serif; }
+
+  /* ── NAV ── */
+  nav {
+    position:fixed; top:0; left:0; width:100%; height:var(--nav-h);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 6vw; background:rgba(7,7,7,.92);
+    border-bottom:1px solid rgba(255,255,255,.08); z-index:1000;
+  }
+  .logo { font-family:'Unbounded',sans-serif; font-weight:800; font-size:1.3rem; color:var(--white); text-decoration:none; }
+  .logo span { color:var(--pink); }
+  .nav-links { display:flex; gap:38px; list-style:none; }
+  .nav-links a {
+    text-decoration:none; font-weight:600; font-size:.78rem;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--white);
+    position:relative; padding:8px 2px; transition:color .25s;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; left:0; bottom:2px;
+    height:3px; width:0; background:var(--pink); transition:width .3s ease; border-radius:2px;
+  }
+  .nav-links a.active { color:var(--pink); }
+  .nav-links a.active::after { width:100%; }
+  .burger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px; }
+  .burger span { width:26px; height:3px; background:var(--white); border-radius:2px; transition:.3s; }
+  .burger.open span:nth-child(1) { transform:translateY(8px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity:0; }
+  .burger.open span:nth-child(3) { transform:translateY(-8px) rotate(-45deg); }
+
+  /* ── BARRA DE PROGRESSO ── */
+  .reading-progress {
+    position:fixed; top:var(--nav-h); left:0;
+    width:0%; height:3px; background:var(--pink); z-index:999; transition:width .1s linear;
+  }
+
+  /* ── TOPO DA NOTÍCIA ── */
+  .news-top {
+    padding-top: calc(var(--nav-h) + 52px);
+    padding-left: 7vw;
+    padding-right: 7vw;
+    padding-bottom: 0;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* fio colorido de categoria */
+  .news-category-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .news-category-bar::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 3px;
+    background: var(--pink);
+    border-radius: 2px;
+    flex: none;
+  }
+  .news-cat-label {
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--pink);
+  }
+
+  /* manchete */
+  .news-headline {
+    font-size: clamp(1.9rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.08;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  /* lead — primeiro parágrafo destacado, maior */
+  .news-lead {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    line-height: 1.65;
+    color: rgba(247,247,242,.8);
+    border-left: 4px solid var(--pink);
+    padding-left: 18px;
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+
+  /* metadados */
+  .news-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 0;
+    border-top: 1px solid rgba(255,255,255,.1);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    margin-bottom: 0;
+  }
+  .news-author {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .news-author .av {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--pink); border: 2px solid var(--black);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Unbounded', sans-serif; font-weight: 800;
+    font-size: .6rem; color: var(--black); flex: none;
+  }
+  .meta-sep { width: 1px; height: 18px; background: rgba(255,255,255,.15); }
+  .news-date { font-size: .72rem; color: var(--gray); letter-spacing: .05em; }
+  .news-timer { font-size: .72rem; color: var(--green); font-weight: 700; }
+
+  /* ── IMAGEM DE CAPA (abaixo do meta) ── */
+  .news-cover {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 7vw;
+  }
+  .news-cover figure { margin: 0; }
+  .news-cover img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    display: block;
+    border-top: 3px solid var(--pink);
+    border-bottom: 3px solid var(--pink);
+    margin-top: 32px;
+  }
+  .news-cover figcaption {
+    font-size: .7rem;
+    color: var(--gray);
+    font-style: italic;
+    text-align: right;
+    margin-top: 8px;
+    padding-right: 2px;
+  }
+
+  /* ── CORPO DA NOTÍCIA ── */
+  .news-body {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 7vw 80px;
+  }
+
+  .news-text {
+    font-size: 1.05rem;
+    line-height: 1.82;
+    color: #d0d0cc;
+  }
+  .news-text p { margin-bottom: 1.5em; }
+  .news-text em { color: var(--white); font-style: italic; }
+  .news-text strong, .news-text b { color: var(--white); font-weight: 700; }
+
+  /* highlight inline */
+  .hl { font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+  .hl-pink { background: rgba(255,43,214,.18); color: var(--pink); border-bottom: 2px solid var(--pink); }
+  .hl-green { background: rgba(57,255,20,.12); color: var(--green); border-bottom: 2px solid var(--green); }
+
+  /* intertítulo — subtítulo dentro do corpo
+     Uso: <h2 class="news-subhead">Texto</h2> */
+  .news-subhead {
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    font-weight: 800;
+    color: var(--white);
+    margin: 40px 0 16px;
+    padding-left: 14px;
+    border-left: 4px solid var(--green);
+  }
+
+  /* citação de fonte / declaração
+     Uso: <blockquote class="news-quote">
+            <p>fala</p>
+            <cite>Nome, cargo</cite>
+          </blockquote> */
+  .news-quote {
+    border: none;
+    border-left: 5px solid var(--pink);
+    padding: 14px 0 14px 22px;
+    margin: 32px 0;
+  }
+  .news-quote p {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.55;
+    margin-bottom: 8px;
+  }
+  .news-quote cite {
+    font-size: .74rem;
+    font-style: normal;
+    font-weight: 700;
+    color: var(--pink);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  /* imagem dentro do corpo
+     Uso: <figure class="news-img"> */
+  .news-img { margin: 32px 0; }
+  .news-img img {
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+    border: 2px solid rgba(255,255,255,.1);
+    max-height: 420px;
+  }
+  .news-img figcaption {
+    font-size: .7rem; color: var(--gray);
+    font-style: italic; text-align: right;
+    margin-top: 7px;
+  }
+
+  /* dado numérico em destaque
+     Uso: <div class="news-fact">
+            <span class="fact-num">73%</span>
+            <span class="fact-desc">texto</span>
+          </div> */
+  .news-fact {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--white);
+    color: var(--black);
+    border-radius: 12px;
+    border: 3px solid var(--black);
+    box-shadow: 5px 5px 0 var(--pink);
+    padding: 20px 26px;
+    margin: 36px 0;
+  }
+  .fact-num {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--pink);
+    line-height: 1;
+    flex: none;
+  }
+  .fact-desc { font-size: .9rem; line-height: 1.5; color: #333; font-weight: 500; }
+
+  /* divisor de seção */
+  .news-divider {
+    display: flex; align-items: center; gap: 14px;
+    margin: 40px 0;
+    font-size: .62rem; font-weight: 800;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--pink);
+    font-family: 'Unbounded', sans-serif;
+  }
+  .news-divider::before, .news-divider::after {
+    content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.1);
+  }
+
+  /* assinatura do autor no final */
+  .news-byline {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 52px;
+    padding-top: 24px;
+    border-top: 2px solid rgba(255,255,255,.08);
+  }
+  .byline-av {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--pink); border: 2px solid var(--black);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Unbounded', sans-serif; font-weight: 800;
+    font-size: .78rem; color: var(--black); flex: none;
+  }
+  .byline-info h4 {
+    font-size: .82rem; font-weight: 800; color: var(--pink); margin-bottom: 3px;
+  }
+  .byline-info p { font-size: .78rem; color: var(--gray); line-height: 1.5; }
+
+  /* ── RESPONSIVO ── */
+  @media(max-width:768px) {
+    .nav-links {
+      position:fixed; top:var(--nav-h); right:-100%; width:70%;
+      height:calc(100vh - var(--nav-h)); background:var(--black);
+      flex-direction:column; gap:0; padding:30px 8vw;
+      transition:right .35s ease; border-left:1px solid rgba(255,255,255,.08);
+    }
+    .nav-links.open { right:0; }
+    .nav-links a { padding:16px 0; font-size:.85rem; display:block; }
+    .burger { display:flex; }
+    .news-top, .news-cover, .news-body { padding-left:6vw; padding-right:6vw; }
+    .news-fact { flex-direction:column; text-align:center; gap:10px; }
+    .news-quote p { font-size:1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="reading-progress" id="readProgress"></div>
+
+<nav>
+  <a href="index.html" class="logo">POP<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#sobre">About us</a></li>
+    <li><a href="noticias.html" class="active">Notícias</a></li>
+    <li><a href="reportagem.html">Reportagem</a></li>
+    <li><a href="pagina-nova.html">Livre</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════
+     CABEÇALHO DA NOTÍCIA
+═══════════════════════════════ -->
+<div class="news-top">
+
+  <div class="news-category-bar">
+    <span class="news-cat-label">CATEGORIA — Música / Atualizações / Cultura</span>
+  </div>
+
+  <h1 class="news-headline">Julho é marcado por grandes lançamentos no cinema e na música
+</h1>
+
+  <!-- lead: primeiro parágrafo em destaque, resume o fato principal -->
+  <p class="news-lead">Grandes estreias na bilheteria mundial e nas plataformas de streaming de música movimentaram o último mês.
+</p>
+
+  <div class="news-meta">
+    <div class="news-author">
+      <div class="av">GM</div>
+      Gabrielly Moura Santos
+    </div>
+    <span class="meta-sep"></span>
+    <span class="news-date"> 03 de agosto de 2026 </span>
+    <span class="news-timer">⏱ <span id="timer">0:00</span> na página</span>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════
+     IMAGEM DE CAPA
+═══════════════════════════════ -->
+<div class="news-cover">
+  <figure>
+    <img src="[URL-DA-IMAGEM]" alt="">
+    <figcaption>Legenda da foto — crédito:Fonte</figcaption>
+  </figure>
+</div>
+
+<!-- ═══════════════════════════════
+     CORPO DA NOTÍCIA
+═══════════════════════════════ -->
+<div class="news-body">
+  <div class="news-text">
+
+    <p>No cinema, um dos filmes mais aguardados do ano, A Odisseia, dirigido por Christopher Nolan, estreou no Brasil no dia 16 de julho e já ultrapassou a marca de US$ 1 bilhão em bilheteria mundial. A obra é uma adaptação do poema épico de Homero e narra a jornada de Odisseu de volta para casa após a Guerra de Troia.</p>
+
+    <p>Outro destaque esperado pelos fãs foi o retorno de um dos heróis mais populares da atualidade em Homem-Aranha: Um Novo Dia. A trama se passa após o feitiço do Doutor Estranho fazer com que o mundo se esqueça da identidade de Peter Parker, colocando o herói em um dos capítulos mais desafiadores da franquia.
+</p>
+
+    <!-- INTERTÍTULO — divide seções da notícia
+    <h2 class="news-subhead">[Subtítulo interno]</h2>
+    -->
+
+    <p>Na música, o mês foi marcado pelo lançamento de álbuns aguardados e singles solo. Após dois anos sem novidades, a cantora Beyoncé surpreendeu os fãs ao lançar a faixa MORNING DEW (DONK) no dia 4. A música, originalmente descartada do álbum autointitulado da artista, havia vazado anos atrás e agora chega oficialmente às plataformas. Segundo comunicado publicado pela PR Newswire, a faixa "inicia uma contagem regressiva de 60 dias para o lançamento de B'DAY, seu segundo álbum, lançado há duas décadas, em 4 de setembro de 2006".
+</p>
+
+    <!-- CITAÇÃO DE FONTE
+    <blockquote class="news-quote">
+      <p>"[Fala da fonte entrevistada]"</p>
+      <cite>[Nome, cargo / contexto]</cite>
+    </blockquote>
+    -->
+
+    <p>Outras artistas também retornaram ao topo das paradas, como Ariana Grande, com o álbum Petal. Em entrevista à Apple Music, a cantora destacou a mudança de tom no projeto: "Escrevi a partir de um lugar em que não costumo entrar: uma raiva sem filtro — algo que acho que todo mundo sente às vezes".
+</p>
+
+    <!-- IMAGEM DENTRO DO CORPO
+    <figure class="news-img">
+      <img src="[URL]" alt="[DESCRIÇÃO]">
+      <figcaption>[Legenda — crédito: Fonte]</figcaption>
+    </figure>
+    -->
+
+    <p>Olivia Rodrigo também apresentou uma nova fase com o álbum You Seem Pretty Sad for a Girl So in Love. A artista surpreendeu o público ao substituir o tradicional roxo de sua identidade visual pelo rosa. Em entrevista à Audacy Check, a cantora explicou a proposta da obra: "Foi uma forma de me desafiar a fazer uma canção de amor e também falar sobre sentimentos mais negativos que acompanham os relacionamentos, como saudade, desejo e ciúme".
+</p>
+
+    <!-- DADO NUMÉRICO EM DESTAQUE
+    <div class="news-fact">
+      <span class="fact-num">[00%]</span>
+      <span class="fact-desc">[Texto explicando o que esse número representa.]</span>
+    </div>
+    -->
+
+    <!-- DIVISOR DE SEÇÃO
+    <div class="news-divider">✦</div>
+    -->
+
+  </div>
+
+  <!-- ASSINATURA DO AUTOR -->
+  <div class="news-byline">
+    <div class="byline-av">GM</div>
+    <div class="byline-info">
+      <h4>Gabrielly Moura Santos</h4>
+      <p>Aluna do 2º ano do curso Tecnico em Informatica <br> Contato: gms24@aluno.ifnmg.edu.br</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const bar = document.getElementById('readProgress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + '%';
+  });
+
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => { burger.classList.toggle('open'); navLinks.classList.toggle('open'); });
+  document.querySelectorAll('.nav-links a').forEach(l => {
+    l.addEventListener('click', () => { burger.classList.remove('open'); navLinks.classList.remove('open'); });
+  });
+
+  let segundos = 0, pausado = false;
+  const timer = document.getElementById('timer');
+  setInterval(() => {
+    if (!pausado) {
+      segundos++;
+      timer.textContent = Math.floor(segundos/60) + ':' + String(segundos%60).padStart(2,'0');
+    }
+  }, 1000);
+  document.addEventListener('visibilitychange', () => { pausado = document.hidden; });
+</script>
+</body>
+</html>

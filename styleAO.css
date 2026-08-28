@@ -1,0 +1,327 @@
+/* =============================================
+   ARTIGO DE OPINIÃO — artigo-opiniao.css
+   Estilo: editorial clean, foco na leitura,
+   detalhes neon como pontuação visual
+   ============================================= */
+
+/* ---------- LAYOUT DA PÁGINA ---------- */
+.page {
+  min-height: 100vh;
+  padding-top: var(--nav-h);
+  padding-left: 0;
+  padding-right: 0;
+  display: block;
+}
+
+/* ---------- HERO DO ARTIGO ---------- */
+.article-hero {
+  width: 100%;
+  min-height: 52vh;
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 60px 7vw 48px;
+  border-bottom: 3px solid var(--pink);
+  position: relative;
+  overflow: hidden;
+}
+
+/* imagem de fundo opcional no hero */
+.article-hero.has-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit; /* defina background-image no elemento */
+  background-size: cover;
+  background-position: center;
+  filter: brightness(.35);
+  z-index: 0;
+}
+
+.article-hero > * { position: relative; z-index: 1; }
+
+.article-tag {
+  font-size: .72rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--pink);
+  border: 2px solid var(--pink);
+  border-radius: 999px;
+  padding: 4px 14px;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.article-hero h1 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(1.9rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  max-width: 820px;
+  text-align: center;
+  color: var(--white);
+  margin-bottom: 22px;
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.article-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.author-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--pink);
+  border: 2px solid var(--black);
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: .7rem;
+  color: var(--black);
+  flex: none;
+}
+
+.article-date {
+  font-size: .72rem;
+  color: var(--gray);
+  letter-spacing: .06em;
+}
+
+.read-time {
+  font-size: .72rem;
+  color: var(--green);
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+/* ---------- CONTAINER DO CORPO ---------- */
+.article-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 52px 7vw 80px;
+}
+
+/* ---------- TIPOGRAFIA DO ARTIGO ---------- */
+.article-body {
+  font-size: 1.05rem;
+  line-height: 1.82;
+  color: #d8d8d4;
+}
+
+.article-body p {
+  margin-bottom: 1.5em;
+}
+
+/* Drop cap na primeira letra do artigo */
+.article-body > p:first-child::first-letter {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 900;
+  font-size: 4rem;
+  line-height: .85;
+  float: left;
+  margin-right: 10px;
+  color: var(--pink);
+}
+
+/* em e negrito dentro do corpo */
+.article-body em  { color: var(--white); font-style: italic; }
+.article-body strong, .article-body b { color: var(--white); font-weight: 700; }
+
+/* ---------- PULL QUOTE ----------
+   Uso: <blockquote class="pull-quote">texto</blockquote>
+   ----------------------------------------- */
+.pull-quote {
+  border: none;
+  border-left: 5px solid var(--green);
+  padding: 18px 0 18px 28px;
+  margin: 36px 0;
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--white);
+}
+
+.pull-quote cite {
+  display: block;
+  margin-top: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  font-style: normal;
+  color: var(--green);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ---------- IMAGENS ---------- */
+
+/* Imagem full-width dentro do artigo
+   Uso: <figure class="img-full"> */
+.img-full {
+  width: calc(100% + 14vw);
+  margin-left: -7vw;
+  margin-right: -7vw;
+  margin-top: 36px;
+  margin-bottom: 36px;
+}
+
+.img-full img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  display: block;
+  border-top: 3px solid var(--black);
+  border-bottom: 3px solid var(--black);
+}
+
+/* Imagem média centralizada
+   Uso: <figure class="img-mid"> */
+.img-mid {
+  margin: 32px 0;
+}
+
+.img-mid img {
+  width: 100%;
+  border-radius: 12px;
+  border: 2.5px solid rgba(255,255,255,.12);
+  display: block;
+  object-fit: cover;
+  max-height: 420px;
+}
+
+/* Imagem flutuando à direita
+   Uso: <figure class="img-float"> */
+.img-float {
+  float: right;
+  width: 42%;
+  margin: 4px 0 20px 28px;
+}
+
+.img-float img {
+  width: 100%;
+  border-radius: 10px;
+  border: 2.5px solid rgba(255,255,255,.12);
+  object-fit: cover;
+}
+
+/* Caption de imagem — dentro de qualquer figure acima */
+.img-full figcaption,
+.img-mid figcaption,
+.img-float figcaption {
+  font-size: .72rem;
+  color: var(--gray);
+  text-align: center;
+  margin-top: 8px;
+  font-style: italic;
+  letter-spacing: .02em;
+}
+
+/* Grid de duas imagens lado a lado
+   Uso: <div class="img-duo"> <img> <img> </div> */
+.img-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 32px 0;
+}
+
+.img-duo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2.5px solid rgba(255,255,255,.12);
+}
+
+/* ---------- DIVISOR ---------- */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 40px 0;
+  color: var(--pink);
+  font-size: .9rem;
+  letter-spacing: .2em;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: rgba(255,255,255,.08);
+}
+
+/* ---------- AUTOR (rodapé do artigo) ---------- */
+.author-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255,255,255,.04);
+  border: 2px solid rgba(255,255,255,.1);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-top: 52px;
+}
+
+.author-card .author-avatar {
+  width: 54px;
+  height: 54px;
+  font-size: .9rem;
+}
+
+.author-card-info h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: .85rem;
+  font-weight: 800;
+  color: var(--pink);
+  margin-bottom: 4px;
+}
+
+.author-card-info p {
+  font-size: .82rem;
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width: 768px) {
+  .img-full {
+    width: calc(100% + 12vw);
+    margin-left: -6vw;
+  }
+
+  .img-float {
+    float: none;
+    width: 100%;
+    margin: 24px 0;
+  }
+
+  .img-duo {
+    grid-template-columns: 1fr;
+  }
+
+  .article-body {
+    font-size: .97rem;
+  }
+}

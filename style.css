@@ -1,0 +1,64 @@
+/* Ativa a transição nativa entre páginas */
+@view-transition {
+  navigation: auto;
+}
+
+/* Garante que o container da animação ocupe tudo e não revele o fundo do navegador */
+::view-transition {
+  background-color: transparent;
+}
+
+/* --- KEYFRAMES DA TRANSIÇÃO --- */
+
+/* Página antiga: desliza só um pouco (efeito parallax) e esmaece levemente */
+@keyframes parallax-sair {
+  to {
+    transform: translateX(-30%);
+    opacity: 0.4;
+  }
+}
+
+/* Página nova: entra deslizando da direita e começa totalmente opaca */
+@keyframes slide-suave-entrar {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* --- ESTILIZAÇÃO DOS PSEUDO-ELEMENTOS --- */
+
+/* Configuração geral do grupo raiz da transição */
+::view-transition-group(root) {
+  /* Curva de animação ultra suave (custom cubic-bezier) */
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* customização da PÁGINA ANTIGA */
+::view-transition-old(root) {
+  animation-name: parallax-sair;
+  /* Mantém a página visível até o fim, sem cortar abruptamente */
+  animation-fill-mode: both; 
+}
+
+/* Customização da PÁGINA NOVA */
+::view-transition-new(root) {
+  animation-name: slide-suave-entrar;
+  animation-fill-mode: both;
+  
+  /* IMPEDIR O FLASH BRANCO: Força o navegador a renderizar as imagens cheias, */
+  /* impedindo que elas se misturem de forma transparente e revelem o fundo */
+  mix-blend-mode: normal; 
+}
+:root {
+  --green: #39ff14;
+}
+
+/* Aplica o estilo moderno da barra de rolagem */
+html {
+  /* Sintaxe: scrollbar-color: [Cor do Botão/Thumb] [Cor do Fundo/Track] */
+  scrollbar-color: var(--green) #000000;
+  
+  /* Define a largura (auto, thin ou none) */
+  scrollbar-width: auto; 
+}

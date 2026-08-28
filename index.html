@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POP. — site pop</title>
+<link rel="icon" href="./fotosGilda/Pop.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#070707;
+    --surface:#101010;
+    --white:#f7f7f2;
+    --pink:#ff2bd6;
+    --green:#39ff14;
+    --gray:#9a9a9a;
+    --nav-h:78px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-snap-type:y proximity;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--black);
+    color:var(--white);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Unbounded',sans-serif;}
+  a{color:inherit;}
+  ::selection{background:var(--pink);color:var(--black);}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;width:100%;
+    height:var(--nav-h);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 6vw;
+    background:rgba(7,7,7,.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    z-index:1000;
+  }
+  .logo{
+    font-family:'Unbounded',sans-serif;font-weight:800;font-size:1.3rem;
+    letter-spacing:.02em; color:var(--white); text-decoration:none; white-space:nowrap;
+  }
+  .logo span{color:var(--pink);}
+  .nav-links{display:flex;gap:38px;list-style:none;}
+  .nav-links a{
+    text-decoration:none;font-weight:600;font-size:.78rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--white);position:relative;
+    padding:8px 2px;transition:color .25s;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:2px;height:3px;width:0;
+    background:var(--accent,var(--pink));transition:width .3s ease;border-radius:2px;
+  }
+  .nav-links a.active{color:var(--accent,var(--pink));}
+  .nav-links a.active::after{width:100%;}
+
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100;background:none;border:none;padding:6px;}
+  .burger span{width:26px;height:3px;background:var(--white);border-radius:2px;transition:.3s;}
+  .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+  /* ---------- SECTIONS ---------- */
+  section{
+    min-height:100vh;height:100vh;width:100%;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:calc(var(--nav-h) + 40px) 7vw 60px;
+    position:relative;scroll-snap-align:start;overflow:hidden;
+  }
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;
+    font-weight:700;margin-bottom:18px;display:inline-block;
+  }
+
+  .halftone::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(circle,rgba(255,43,214,.22) 1.4px,transparent 1.6px);
+    background-size:16px 16px;opacity:.5;
+  }
+
+  .stamp{
+    position:absolute;top:calc(var(--nav-h) + 30px);right:6vw;
+    width:108px;height:108px;
+    clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:'Unbounded',sans-serif;font-weight:800;font-size:.72rem;line-height:1.2;
+    transform:rotate(-9deg);z-index:2;
+  }
+
+  /* ===== HOME ===== */
+  #home{background:var(--black);}
+  #home .stamp{background:var(--green);color:var(--black);animation:spin 16s linear infinite;}
+  @keyframes spin{from{transform:rotate(-9deg);}to{transform:rotate(351deg);}}
+  .hero-title{
+    font-weight:800;line-height:.98;letter-spacing:-.01em;
+    font-size:clamp(2.6rem,9vw,6.8rem);
+  }
+  .hero-title .l1{color:var(--white);display:block;}
+  .hero-title .l2{color:var(--pink);display:block;}
+  .hero-title .l3{display:block;-webkit-text-stroke:2px var(--green);color:transparent;}
+  .hero-sub{margin-top:26px;max-width:520px;color:var(--gray);font-size:1.05rem;line-height:1.6;}
+  .scroll-cue{
+    position:absolute;bottom:34px;left:7vw;
+    display:flex;align-items:center;gap:10px;
+    font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);
+  }
+  .scroll-cue .arrow{font-size:1rem;color:var(--green);animation:bounce 1.8s infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+  #learnmore:hover{color:var(--green);transition:0.2s;}
+
+  /* ===== CARD EM DESTAQUE — REPORTAGEM ===== */
+  .featured-report{
+    position:absolute;
+    bottom:70px;right:7vw;
+    width:min(360px, 40vw);
+    background:rgba(7,7,7,.78);
+    border:2px solid var(--pink);
+    border-radius:18px;
+    padding:20px 22px 18px;
+    z-index:10;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 32px -10px var(--pink), 6px 6px 0 var(--green);
+    text-decoration:none;color:inherit;
+    display:block;
+    transition:transform .3s cubic-bezier(.22,.85,.3,1.05), box-shadow .3s ease;
+    animation:fadeUp .7s ease .3s both;
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .featured-report:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 48px -8px var(--pink), 8px 8px 0 var(--green);
+  }
+
+  /* linha piscante "ao vivo" */
+  .fr-live{
+    display:flex;align-items:center;gap:7px;
+    margin-bottom:12px;
+  }
+  .fr-live-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--pink);flex:none;
+    animation:blink 1.4s ease infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+  .fr-live-label{
+    font-size:.6rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--pink);
+  }
+
+  /* badge de categoria */
+  .fr-cat{
+    display:inline-block;
+    font-size:.6rem;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--black);
+    background:var(--green);
+    padding:3px 10px;border-radius:4px;
+    margin-bottom:10px;
+  }
+
+  /* título */
+  .fr-title{
+    font-family:'Unbounded',sans-serif;font-weight:800;
+    font-size:clamp(.85rem,1.5vw,1rem);
+    line-height:1.3;color:var(--white);
+    margin-bottom:9px;
+  }
+
+  /* trecho */
+  .fr-excerpt{
+    font-size:.76rem;line-height:1.55;
+    color:var(--gray);margin-bottom:16px;
+    display:-webkit-box;-webkit-line-clamp:3;
+    -webkit-box-orient:vertical;overflow:hidden;
+  }
+
+  /* botão */
+  .fr-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:'Unbounded',sans-serif;font-weight:700;
+    font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--pink);
+    border:1.5px solid var(--pink);
+    border-radius:999px;padding:7px 16px;
+    transition:background .2s, color .2s, gap .2s;
+  }
+  .featured-report:hover .fr-btn{
+    background:var(--pink);color:var(--black);gap:10px;
+  }
+
+  /* separador topo do card */
+  .fr-top-bar{
+    height:3px;border-radius:2px;
+    background:linear-gradient(90deg, var(--pink), var(--green));
+    margin-bottom:14px;
+  }
+
+  /* ===== SOBRE ===== */
+  #sobre{background:var(--white);color:var(--black);}
+  #sobre .eyebrow{color:var(--pink);}
+  #sobre .stamp{background:var(--black);color:var(--green);border:2px solid var(--green);}
+  .sobre-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:18px;flex-wrap:wrap;}
+  .sobre-intro h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;max-width:560px;line-height:1.15;}
+  .sobre-intro p{font-size:.95rem;color:#555;max-width:340px;line-height:1.6;}
+
+  .team-grid{
+    display:flex;align-items:flex-end;justify-content:center;
+    flex-wrap:wrap;row-gap:46px;padding:30px 10px 10px;
+  }
+  .polaroid{
+    position:relative;flex:none;width:158px;
+    background:#fdfdfb;padding:10px 10px 16px;
+    border-radius:3px;
+    box-shadow:0 10px 18px -8px rgba(0,0,0,.35),0 2px 5px rgba(0,0,0,.18);
+    transform:rotate(var(--r,0deg));transform-origin:50% 100%;
+    margin-left:-30px;cursor:pointer;
+    transition:transform .4s cubic-bezier(.22,.85,.3,1.1),box-shadow .4s ease;
+  }
+  .polaroid:first-child{margin-left:0;}
+  .polaroid:nth-child(1){--r:-7deg;z-index:1;}
+  .polaroid:nth-child(2){--r:5deg;z-index:2;}
+  .polaroid:nth-child(3){--r:-4deg;z-index:3;}
+  .polaroid:nth-child(4){--r:6deg;z-index:4;}
+  .polaroid:nth-child(5){--r:-6deg;z-index:5;}
+  .polaroid:nth-child(6){--r:4deg;z-index:6;}
+  .polaroid:hover,.polaroid.is-open{
+    transform:rotate(0deg) scale(1.32) translateY(-16px);z-index:50;
+    box-shadow:0 24px 38px -10px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.2);
+  }
+  .photo-wrap{aspect-ratio:1/1;overflow:hidden;background:#ddd;}
+  .photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
+  .polaroid:hover .photo-wrap img,.polaroid.is-open .photo-wrap img{transform:scale(1.08);}
+  .pc-info{padding-top:10px;text-align:center;}
+  .pc-info h3{font-family:'Unbounded',sans-serif;font-weight:700;font-size:.66rem;color:var(--black);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pc-info .pc-role{font-size:.56rem;color:var(--pink);font-weight:700;text-transform:uppercase;letter-spacing:.06em;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .25s ease,margin-top .35s ease;}
+  .pc-info p.pc-desc{font-size:.64rem;line-height:1.5;color:#444;text-align:left;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s ease,opacity .3s ease .05s,margin-top .35s ease;}
+  .polaroid:hover .pc-role,.polaroid.is-open .pc-role{max-height:16px;opacity:1;margin-top:3px;}
+  .polaroid:hover .pc-desc,.polaroid.is-open .pc-desc{max-height:140px;opacity:1;margin-top:8px;}
+
+  /* ===== ARTIGO ===== */
+  #artigo{background:var(--black);}
+  #artigo .eyebrow{color:var(--green);}
+  #artigo .stamp{background:var(--pink);color:var(--black);}
+  .article-head{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;max-width:760px;margin-bottom:26px;}
+  .article-body{display:grid;grid-template-columns:1fr 1fr;gap:50px;max-width:980px;}
+  .article-body p{font-size:.98rem;line-height:1.75;color:#d8d8d8;}
+  .dropcap{float:left;font-family:'Unbounded',sans-serif;font-weight:900;font-size:3.4rem;line-height:1;color:var(--green);margin-right:10px;}
+  .tags{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap;}
+  .tag{border:2px solid var(--pink);color:var(--pink);border-radius:999px;padding:6px 16px;font-size:.74rem;letter-spacing:.08em;font-weight:700;}
+
+  /* ===== ENTREVISTA ===== */
+  #entrevista{background:var(--white);color:var(--black);}
+  #entrevista .eyebrow{color:var(--green);background:var(--black);padding:4px 12px;border-radius:6px;}
+  #entrevista .stamp{background:var(--green);color:var(--black);}
+  .qa-wrap{max-width:680px;margin:0 auto;width:100%;}
+  .qa{display:flex;flex-direction:column;gap:24px;}
+  .row{display:flex;gap:12px;align-items:flex-end;}
+  .row.r-q{flex-direction:row-reverse;}
+  .avatar{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:.72rem;}
+  .av-q{background:var(--pink);color:var(--black);}
+  .av-a{background:var(--black);color:var(--green);}
+  .bubble{padding:16px 22px;border-radius:18px;max-width:78%;font-size:.96rem;line-height:1.55;}
+  .b-q{background:var(--pink);color:var(--black);font-weight:600;border-bottom-right-radius:4px;}
+  .b-a{background:var(--white);border:2px solid var(--black);border-bottom-left-radius:4px;}
+
+  /* ===== LIVRE ===== */
+  #livre{background:var(--black);}
+  #livre .eyebrow{color:var(--pink);}
+  #livre .stamp{background:var(--white);color:var(--black);}
+  .livre-head{font-size:clamp(2.1rem,4.8vw,3.4rem);font-weight:800;margin-bottom:8px;}
+  .livre-sub{color:var(--gray);margin-bottom:38px;max-width:520px;}
+  .free-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .card{border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:22px;transition:transform .25s,border-color .25s,box-shadow .25s;background:rgba(255,255,255,.02);}
+  .card:nth-child(odd):hover{transform:rotate(-2deg) translateY(-4px);border-color:var(--pink);box-shadow:0 0 24px -6px var(--pink);}
+  .card:nth-child(even):hover{transform:rotate(2deg) translateY(-4px);border-color:var(--green);box-shadow:0 0 24px -6px var(--green);}
+  .card h3{font-size:1.05rem;margin-bottom:8px;font-weight:700;}
+  .card p{font-size:.84rem;color:var(--gray);line-height:1.5;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:900px){
+    .polaroid{width:128px;margin-left:-24px;}
+    .polaroid:hover,.polaroid.is-open{transform:rotate(0deg) scale(1.22) translateY(-12px);}
+    .team-grid{row-gap:38px;}
+    .article-body{grid-template-columns:1fr;}
+    .free-grid{grid-template-columns:repeat(2,1fr);}
+    .stamp{width:84px;height:84px;font-size:.62rem;right:5vw;}
+    .featured-report{width:min(300px,46vw);padding:16px 18px 14px;}
+    .fr-excerpt{display:none;}
+  }
+  @media(max-width:768px){
+    .nav-links{position:fixed;top:var(--nav-h);right:-100%;width:70%;height:calc(100vh - var(--nav-h));background:var(--black);flex-direction:column;gap:0;padding:30px 8vw;transition:right .35s ease;border-left:1px solid rgba(255,255,255,.08);}
+    .nav-links.open{right:0;}
+    .nav-links a{padding:16px 0;font-size:.85rem;display:block;}
+    .burger{display:flex;}
+    section{height:auto;min-height:100vh;overflow:visible;padding:calc(var(--nav-h) + 26px) 6vw 70px;}
+    .free-grid{grid-template-columns:1fr;}
+    .sobre-intro{flex-direction:column;align-items:flex-start;gap:14px;}
+    .team-grid{row-gap:50px;padding:24px 0 10px;}
+    .polaroid{width:104px;margin-left:-20px;}
+    .polaroid:hover,.polaroid.is-open{transform:rotate(0deg) scale(1.45) translateY(-10px);}
+    .pc-info p.pc-desc{font-size:.6rem;}
+    .article-head{font-size:clamp(1.7rem,8vw,2.5rem);}
+    .article-body{grid-template-columns:1fr;gap:20px;}
+    .article-body p{font-size:.9rem;}
+    .qa-wrap{width:100%;}
+    .bubble{max-width:82%;padding:13px 16px;font-size:.88rem;}
+    .livre-head{font-size:clamp(1.8rem,8vw,2.6rem);}
+    .livre-sub{margin-bottom:28px;}
+
+    /* card em destaque: no mobile vai pra baixo do título */
+    .featured-report{
+      position:static;
+      width:100%;
+      margin-top:28px;
+      box-shadow:0 0 24px -8px var(--pink), 5px 5px 0 var(--green);
+    }
+  }
+  @media(prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="logo">POP<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" data-accent="var(--pink)">Home</a></li>
+    <li><a href="#sobre" data-accent="var(--green)">About us</a></li>
+    <li><a href="#artigo" data-accent="var(--pink)">Artigo</a></li>
+    <li><a href="#entrevista" data-accent="var(--green)">Entrevista</a></li>
+    <li><a href="#livre" data-accent="var(--pink)">Saiba mais</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="halftone">
+  <div class="stamp">NOVO<br>HOJE</div>
+  <span class="eyebrow" style="color:var(--green)">01 — bem-vindo</span>
+  <h1 class="hero-title">
+    <span class="l1">ISSO É</span>
+    <span class="l2">CULTURA</span>
+    <span class="l3">POP.</span>
+  </h1>
+  <p class="hero-sub">Um site clean, com energia alta e atitude pop. Cinco páginas, cada uma com conteúdo novo, pra você navegar sem perder o ritmo.</p>
+
+  <!-- ✦ CARD EM DESTAQUE — REPORTAGEM ✦ -->
+  <a href="Reportagem.html" class="featured-report">
+    <div class="fr-top-bar"></div>
+    <div class="fr-live">
+      <span class="fr-live-dot"></span>
+      <span class="fr-live-label">Em destaque</span>
+    </div>
+    <span class="fr-cat">Reportagem</span>
+    <p class="fr-title">Moda é política: quando a roupa que você veste é um ato de resistência</p>
+    <p class="fr-excerpt">Uma análise de como as escolhas de vestuário sempre foram instrumentos de poder, protesto e identidade — e por que isso importa mais do que nunca.</p>
+    <span class="fr-btn">Ler reportagem &nbsp;→</span>
+  </a>
+  <!-- ✦ FIM DO CARD ✦ -->
+
+  <div class="scroll-cue">
+    <a href="edital.html"><span class="eyebrow" id="learnmore">Saiba mais</span></a>
+    <span class="arrow">↓</span>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="stamp">QUEM<br>SOMOS</div>
+  <span class="eyebrow">02 — about us</span>
+  <div class="sobre-intro">
+    <h2>A gente faz as coisas do nosso jeito.</h2>
+    <p>Seis estudantes, várias fofocas e muitas referências. Passe o mouse e descubra quem é quem nesse caos.</p>
+  </div>
+  <div class="team-grid">
+    <div class="polaroid">
+      <div class="photo-wrap"><img src="fotosGilda/FJ.jpg" alt="Foto de Francisco"></div>
+      <div class="pc-info">
+        <h3>Francisco A.</h3>
+        <p class="pc-role">Front-End & Designer</p>
+        <p class="pc-desc">Aquele amigo que enxerga a arte como uma forma de descobrir novos mundos. Apaixonado por pop alternativo e por diferentes fandoms.</p>
+      </div>
+    </div>
+    <div class="polaroid">
+      <div class="photo-wrap"><img src="fotosGilda/AJ.jpg" alt="Foto de Ana Júlia"></div>
+      <div class="pc-info">
+        <h3>Ana Júlia</h3>
+        <p class="pc-role">Leader</p>
+        <p class="pc-desc">Aquela amiga que habita o próprio mundinho e prefere o aconchego dos seus filmes e séries de conforto a ficar seguindo as trends.</p>
+      </div>
+    </div>
+    <div class="polaroid">
+      <div class="photo-wrap"><img src="fotosGilda/LM.jpg" alt="Foto de Leticia"></div>
+      <div class="pc-info">
+        <h3>Leticia</h3>
+        <p class="pc-role">Cinephile</p>
+        <p class="pc-desc">Aquela amiga que parece já ter assistido a todos os filmes do mundo. Ela adora analisar tudo e todos, julgar? Principalmente.</p>
+      </div>
+    </div>
+    <div class="polaroid">
+      <div class="photo-wrap"><img src="fotosGilda/BR.jpg" alt="Foto de Bruna"></div>
+      <div class="pc-info">
+        <h3>Bruna</h3>
+        <p class="pc-role">Editora</p>
+        <p class="pc-desc">Aquela amiga que escuta de tudo e sempre está procurando conhecer mais, apaixonada por música, filmes e arte.</p>
+      </div>
+    </div>
+    <div class="polaroid">
+      <div class="photo-wrap"><img src="fotosGilda/GM.jpg" alt="Foto de Gabrielly"></div>
+      <div class="pc-info">
+        <h3>Gabrielly</h3>
+        <p class="pc-role">Crítica</p>
+        <p class="pc-desc">Aquela amiga que é grande amante da cultura, sua diversidade e representatividade, acredita que direcionar nosso olhar para ela.</p>
+      </div>
+    </div>
+    <div class="polaroid">
+      <div class="photo-wrap"><img src="fotosGilda/JP.jpg" alt="Foto de João Pedro"></div>
+      <div class="pc-info">
+        <h3>João Pedro</h3>
+        <p class="pc-role">Crítico</p>
+        <p class="pc-desc">Aquele amigo apreciador de música como um todo, artistas como Billie Eilish que transita entre vários gêneros desde pop alternativo até bossa nova.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTIGO -->
+<section id="artigo" class="halftone">
+  <a href="Artigo.html"><div class="stamp">LEIA +</div></a>
+  <span class="eyebrow">03 — artigo</span>
+  <h2 class="article-head">Cultura pop é realmente só entretenimento?</h2>
+  <div class="article-body">
+    <p>"Isso é coisa de vagabundo" ou "isso não é música, é poluição sonora". Frases como essas são ouvidas constantemente no nosso dia a dia, seja nas redes sociais ou dentro de casa. A ideia de classificar o conteúdo que consumimos entre "intelectual" ou "fútil e vazio"</p>
+    <p>vem de muito antes dos nossos avós — e carrega um peso que vai muito além de uma simples opinião. Quem nunca escutou comentários maldosos e até mesmo agressivos que nos fizeram acreditar que deveríamos ter vergonha daquilo que gostamos?</p>
+  </div>
+  <div class="tags">
+    <span class="tag">#design</span>
+    <span class="tag">#cyberdeck</span>
+    <span class="tag">#cultura-pop</span>
+  </div>
+</section>
+
+<!-- ENTREVISTA -->
+<section id="entrevista">
+  <div class="stamp">PAPO<br>RETO</div>
+  <span class="eyebrow">04 — entrevista</span>
+  <div class="qa-wrap">
+    <div class="qa">
+      <div class="row r-q">
+        <div class="avatar av-q">P</div>
+        <div class="bubble b-q">Trecho da entrevista... entrevistador</div>
+      </div>
+      <div class="row">
+        <div class="avatar av-a">R</div>
+        <div class="bubble b-a">Trecho da entrevista... entrevistado</div>
+      </div>
+      <div class="row r-q">
+        <div class="avatar av-q">P</div>
+        <div class="bubble b-q">Trecho da entrevista... entrevistador</div>
+      </div>
+      <div class="row">
+        <div class="avatar av-a">R</div>
+        <div class="bubble b-a">Trecho da entrevista... entrevistado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVRE -->
+<section id="livre" class="halftone">
+  <div class="stamp">SUA<br>VEZ</div>
+  <span class="eyebrow">05 — aba livre</span>
+  <h2 class="livre-head">Espaço aberto.</h2>
+  <p class="livre-sub">Infelizmente, acabou por aqui :(<br>Conheça mais sobre a cultura pop com isso que separamos para você!</p>
+  <div class="free-grid">
+    <div class="card"><a href="https://open.spotify.com/playlist/2Erhttps://pin.it/5pc1bSEGLLsWQdLmPoi8gBa8zrvH?si=5HBktD4BSY20dqtZVRdSwg&pt=a96111213e2df277593d551935fc79b3&pi=fxRzhC3KQgCOH" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><h3>Playlist</h3><p>Uma trilha sonora pra acompanhar a navegação.</p></a></div>
+    <div class="card"><a href="https://pin.it/5pc1bSEGL" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><h3>Galeria</h3><p>Imagens e referências visuais do projeto.</p></a></div>
+    <div class="card"><a href="Noticia.html" style="text-decoration:none;"><h3>Notícias</h3><p>Um lugarzinho para se aprofundar nessa cultura maravilhosa.</p></a></div>
+    <div class="card"><a href="Livre.html" id="btnSurpresa" style="text-decoration:none;"><h3>Surpresa</h3><p>Vindo aí...</p></a></div>
+  </div>
+</section>
+
+<!-- ==========================================
+     MODAL "SURPRESA" — escolha de acesso ao blog da Gilda
+     ========================================== -->
+<style>
+  .modal-surpresa{
+    position:fixed;inset:0;
+    background:rgba(7,7,7,.85);
+    backdrop-filter:blur(8px);
+    display:flex;align-items:center;justify-content:center;
+    z-index:3000;
+    opacity:0;pointer-events:none;
+    transition:opacity .3s ease;
+  }
+  .modal-surpresa.open{opacity:1;pointer-events:all;}
+  .caixa-surpresa{
+    background:var(--white);color:var(--black);
+    border-radius:24px;border:3px solid var(--black);
+    box-shadow:8px 8px 0 var(--pink);
+    padding:32px 30px 26px;width:min(380px,90vw);
+    display:flex;flex-direction:column;gap:14px;
+    text-align:center;
+    transform:translateY(24px) scale(.97);
+    transition:transform .35s cubic-bezier(.22,.85,.3,1.05);
+  }
+  .modal-surpresa.open .caixa-surpresa{transform:translateY(0) scale(1);}
+  .caixa-surpresa h2{
+    font-family:'Unbounded',sans-serif;font-weight:800;font-size:1.2rem;
+  }
+  .caixa-surpresa p.sub{font-size:.82rem;color:#555;}
+  .linha-acesso{display:flex;align-items:center;gap:10px;}
+  #btnEntrarNormal{
+    flex:1;padding:12px;border-radius:999px;
+    font-family:'Unbounded',sans-serif;font-weight:700;font-size:.75rem;
+    letter-spacing:.06em;cursor:pointer;border:2px solid var(--black);
+    background:var(--black);color:var(--green);
+    transition:transform .2s,box-shadow .2s;
+  }
+  #btnEntrarNormal:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--green);}
+  #btnEngrenagem{
+    width:44px;height:44px;flex:none;border-radius:50%;
+    border:2px solid var(--black);background:var(--white);
+    font-size:1.15rem;cursor:pointer;
+    transition:transform .3s;
+  }
+  #btnEngrenagem:hover{transform:rotate(60deg);}
+  #senhaArea{display:none;flex-direction:column;gap:8px;text-align:left;}
+  #senhaArea.open{display:flex;}
+  #inputSenhaAdmin{
+    width:100%;background:#f0f0eb;border:2px solid var(--black);
+    border-radius:10px;padding:10px 14px;font-size:.9rem;outline:none;
+  }
+  #inputSenhaAdmin:focus{border-color:var(--pink);}
+  #btnConfirmarSenha{
+    padding:10px;border-radius:999px;border:2px solid var(--black);
+    background:var(--pink);color:var(--black);font-weight:700;
+    font-family:'Unbounded',sans-serif;font-size:.72rem;cursor:pointer;
+  }
+  #erroSenha{display:none;color:#c00;font-size:.72rem;font-weight:600;}
+  #fecharSurpresa{
+    align-self:flex-end;background:none;border:none;font-size:1.3rem;
+    cursor:pointer;color:var(--black);line-height:1;margin-top:-8px;
+  }
+</style>
+
+<div class="modal-surpresa" id="modalSurpresa">
+  <div class="caixa-surpresa">
+    <button id="fecharSurpresa" aria-label="Fechar">×</button>
+    <h2>Surpresa 👀</h2>
+    <p class="sub">Entre no blog da Gilda. Só visualizar e postar, ou entrar como admin pra também apagar posts?</p>
+    <div class="linha-acesso">
+      <button id="btnEntrarNormal">Entrar</button>
+      <button id="btnEngrenagem" title="Modo admin">⚙</button>
+    </div>
+    <div id="senhaArea">
+      <input type="password" id="inputSenhaAdmin" placeholder="Senha de admin">
+      <button id="btnConfirmarSenha">Confirmar</button>
+      <span id="erroSenha">Senha incorreta.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // --- lógica do modal "Surpresa" ---
+  const ADMIN_PASSWORD = "Francisco é o melhor";
+
+  const btnSurpresa      = document.getElementById('btnSurpresa');
+  const modalSurpresa    = document.getElementById('modalSurpresa');
+  const fecharSurpresa   = document.getElementById('fecharSurpresa');
+  const btnEntrarNormal  = document.getElementById('btnEntrarNormal');
+  const btnEngrenagem    = document.getElementById('btnEngrenagem');
+  const senhaArea        = document.getElementById('senhaArea');
+  const inputSenhaAdmin  = document.getElementById('inputSenhaAdmin');
+  const btnConfirmarSenha= document.getElementById('btnConfirmarSenha');
+  const erroSenha        = document.getElementById('erroSenha');
+
+  btnSurpresa.addEventListener('click', (e) => {
+    e.preventDefault();
+    senhaArea.classList.remove('open');
+    erroSenha.style.display = 'none';
+    inputSenhaAdmin.value = '';
+    modalSurpresa.classList.add('open');
+  });
+
+  function fecharModalSurpresa(){
+    modalSurpresa.classList.remove('open');
+  }
+  fecharSurpresa.addEventListener('click', fecharModalSurpresa);
+  modalSurpresa.addEventListener('click', (e) => {
+    if(e.target === modalSurpresa) fecharModalSurpresa();
+  });
+
+  // "Entrar" — modo normal: só visualizar e postar
+  btnEntrarNormal.addEventListener('click', () => {
+    localStorage.setItem('gildaAdmin', 'false');
+    window.open('Livre.html', '_blank', 'noopener,noreferrer');
+    fecharModalSurpresa();
+  });
+
+  // engrenagem — abre campo de senha
+  btnEngrenagem.addEventListener('click', () => {
+    senhaArea.classList.toggle('open');
+    inputSenhaAdmin.focus();
+  });
+
+  // confirma senha — se certa, libera modo admin (pode apagar posts)
+  function confirmarSenhaAdmin(){
+    if(inputSenhaAdmin.value === ADMIN_PASSWORD){
+      localStorage.setItem('gildaAdmin', 'true');
+      window.open('Livre.html', '_blank', 'noopener,noreferrer');
+      fecharModalSurpresa();
+    } else {
+      erroSenha.style.display = 'block';
+    }
+  }
+  btnConfirmarSenha.addEventListener('click', confirmarSenhaAdmin);
+  inputSenhaAdmin.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter') confirmarSenhaAdmin();
+  });
+</script>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const nav = document.querySelector('.nav-links');
+  const burger = document.getElementById('burger');
+
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    nav.classList.toggle('open');
+  });
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('open');
+      nav.classList.remove('open');
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          const match = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('active', match);
+          if (match) link.style.setProperty('--accent', link.dataset.accent);
+        });
+      }
+    });
+  }, { threshold: 0.55 });
+
+  sections.forEach(sec => observer.observe(sec));
+
+  const isTouch = window.matchMedia('(hover: none)').matches;
+  if (isTouch) {
+    document.querySelectorAll('.polaroid').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.polaroid').forEach(c => {
+          if (c !== card) c.classList.remove('is-open');
+        });
+        card.classList.toggle('is-open');
+      });
+    });
+  }
+</script>
+</body>
+</html>

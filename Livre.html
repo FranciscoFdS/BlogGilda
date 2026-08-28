@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POP. — Chat</title>
+<link rel="icon" href="./fotosGilda/Pop.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =============================================
+   MODAL — overlay + caixa
+   ============================================= */
+.modal{
+  position:fixed;inset:0;
+  background:rgba(7,7,7,.85);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  z-index:2000;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s ease;
+}
+.modal.open{
+  opacity:1;pointer-events:all;
+}
+
+.caixa{
+  background:var(--white);
+  color:var(--black);
+  border-radius:24px;
+  border:3px solid var(--black);
+  box-shadow:8px 8px 0 var(--pink);
+  padding:36px 32px 28px;
+  width:min(520px,92vw);
+  max-height:88vh;
+  overflow-y:auto;
+  display:flex;flex-direction:column;gap:10px;
+  transform:translateY(24px) scale(.97);
+  transition:transform .35s cubic-bezier(.22,.85,.3,1.05);
+  scrollbar-width:thin;
+  scrollbar-color:var(--pink) transparent;
+}
+.modal.open .caixa{
+  transform:translateY(0) scale(1);
+}
+
+.caixa h2{
+  font-family:'Unbounded',sans-serif;
+  font-weight:800;font-size:1.3rem;
+  margin-bottom:4px;
+}
+
+/* label interno */
+.caixa p{
+  font-size:.72rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:#555;margin-top:6px;
+}
+
+/* inputs, textarea, select */
+.caixa input[type="text"],
+.caixa textarea,
+.caixa select{
+  width:100%;
+  background:#f0f0eb;
+  border:2px solid var(--black);
+  border-radius:10px;
+  padding:10px 14px;
+  font-family:'Inter',sans-serif;
+  font-size:.9rem;
+  color:var(--black);
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+  appearance:none;
+}
+.caixa input[type="text"]:focus,
+.caixa textarea:focus,
+.caixa select:focus{
+  border-color:var(--pink);
+  box-shadow:0 0 0 3px rgba(255,43,214,.15);
+}
+.caixa textarea{
+  resize:vertical;min-height:100px;
+  line-height:1.55;
+}
+/* select arrow customizado */
+.caixa select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23070707' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  padding-right:36px;cursor:pointer;
+}
+
+/* input file estilizado */
+.caixa input[type="file"]{
+  width:100%;
+  padding:10px 14px;
+  border:2px dashed var(--black);
+  border-radius:10px;
+  background:#f0f0eb;
+  font-size:.82rem;font-family:'Inter',sans-serif;
+  cursor:pointer;transition:border-color .2s;
+}
+.caixa input[type="file"]:hover{border-color:var(--green);}
+
+/* botões da modal */
+.botoes{
+  display:flex;gap:12px;margin-top:8px;
+}
+.botoes button{
+  flex:1;padding:12px;border-radius:999px;
+  font-family:'Unbounded',sans-serif;font-weight:700;font-size:.75rem;
+  letter-spacing:.06em;cursor:pointer;border:2px solid var(--black);
+  transition:transform .2s,box-shadow .2s;
+}
+.botoes button:hover{transform:translateY(-2px);}
+#cancelar{background:var(--white);color:var(--black);}
+#cancelar:hover{box-shadow:4px 4px 0 var(--black);}
+#publicar{background:var(--black);color:var(--green);}
+#publicar:hover{box-shadow:4px 4px 0 var(--green);}
+
+/* =============================================
+   BOTÃO FLUTUANTE DE PUBLICAR
+   ============================================= */
+#Publish{
+  position:fixed;
+  right:32px;bottom:32px;left:auto;top:auto;
+  width:56px;height:56px;
+  border-radius:50%;
+  background:var(--pink);
+  border:3px solid var(--black);
+  box-shadow:4px 4px 0 var(--black);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:900;
+  transition:transform .2s,box-shadow .2s;
+}
+#Publish:hover{
+  transform:rotate(-10deg) scale(1.1);
+  box-shadow:6px 6px 0 var(--black);
+}
+#Publish img{width:26px;height:26px;object-fit:contain;filter:brightness(0);}
+
+/* =============================================
+   ÁREA DE POSTS — grade do diário
+   ============================================= */
+#post{
+  min-height:calc(100vh - 78px);
+  padding:calc(78px + 40px) 5vw 60px;
+  column-count:3;column-gap:22px;
+}
+
+@media(max-width:1100px){#post{column-count:2;}}
+@media(max-width:600px) {#post{column-count:1;}}
+
+/* =============================================
+   CARD DO POST
+   ============================================= */
+.post-card{
+  break-inside:avoid;
+  margin-bottom:22px;
+  background:var(--white);
+  color:var(--black);
+  border:3px solid var(--black);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:6px 6px 0 var(--black);
+  opacity:0;
+  transform:translateY(18px);
+  animation:aparecer .45s ease forwards;
+}
+.post-card:nth-child(odd) {box-shadow:6px 6px 0 var(--pink);}
+.post-card:nth-child(even){box-shadow:6px 6px 0 var(--green);}
+
+/* cabeçalho do card */
+.post-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px 10px;
+  border-bottom:2px solid var(--black);
+}
+.post-tipo{
+  display:flex;align-items:center;gap:7px;
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+}
+.tipo-badge{
+  font-size:.95rem;width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--black);
+}
+.post-meta{
+  display:flex;align-items:center;gap:8px;
+}
+.post-humor{font-size:1.1rem;}
+.post-data{
+  font-size:.62rem;color:#999;letter-spacing:.06em;
+  font-weight:600;text-transform:uppercase;
+}
+
+/* mídia — grid de imagens */
+.post-media{
+  display:grid;gap:2px;
+  border-bottom:2px solid var(--black);
+}
+.post-media.single{grid-template-columns:1fr;}
+.post-media.double{grid-template-columns:1fr 1fr;}
+.post-media.triple{
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto auto;
+}
+.post-media.triple .media-item:first-child{grid-column:span 2;}
+.post-media.quad{grid-template-columns:1fr 1fr;}
+
+.media-item{
+  overflow:hidden;aspect-ratio:1/1;
+  background:#ddd;
+}
+.media-item img,
+.media-item video{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .4s ease;
+}
+.media-item:hover img,
+.media-item:hover video{transform:scale(1.06);}
+
+/* vídeo badge */
+.media-item.is-video{position:relative;}
+.media-item.is-video::after{
+  content:'▶';
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:1.6rem;color:#fff;
+  text-shadow:0 0 12px rgba(0,0,0,.6);pointer-events:none;
+}
+
+/* texto do post */
+.post-body{padding:16px 18px;}
+.post-titulo{
+  font-family:'Unbounded',sans-serif;
+  font-weight:800;font-size:.95rem;
+  margin-bottom:8px;line-height:1.2;
+}
+.post-texto{
+  font-size:.85rem;line-height:1.65;color:#333;
+  white-space:pre-wrap;word-break:break-word;
+}
+
+/* rodapé do card — mais mídias */
+.post-mais{
+  padding:6px 18px 14px;
+  font-size:.68rem;color:#999;font-style:italic;
+}
+
+/* =============================================
+   ESTADO VAZIO
+   ============================================= */
+.empty-state{
+  grid-column:1/-1;
+  text-align:center;padding:80px 20px;
+  opacity:.45;pointer-events:none;
+}
+.empty-state p{
+  font-family:'Unbounded',sans-serif;
+  font-size:1rem;font-weight:700;margin-top:12px;
+  color:var(--white);
+}
+.empty-state span{font-size:2.6rem;display:block;}
+
+/* =============================================
+   ANIMAÇÃO DE ENTRADA
+   ============================================= */
+@keyframes aparecer{
+  to{opacity:1;transform:translateY(0);}
+}
+
+    #Publish{
+        position: fixed;
+        left: 95%;
+        top: 90%;
+        padding: 2px;
+        border-radius: 999px;
+       img{
+ width: 50px;
+       }
+    }
+
+
+
+
+
+  /* =============================================
+     VARIÁVEIS — mesmas do site principal
+     ============================================= */
+     @view-transition{
+        navigation: auto
+     }
+     ::view-transition {
+        animation-duration: 0.4s;
+     }
+  :root{
+    --black:#070707;
+    --white:#f7f7f2;
+    --pink:#ff2bd6;
+    --green:#39ff14;
+    --gray:#9a9a9a;
+    --nav-h:78px;        /* altura da nav — não altere */
+  }
+
+@keyframes aparecer {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+} 
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--black);   /* troque por var(--white) se quiser fundo claro */
+    color:var(--white);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  h1,h2,h3{font-family:'Unbounded',sans-serif;}
+
+  /* =============================================
+     NAV FIXA — não mexa aqui
+     ============================================= */
+  nav{
+    position:fixed;top:0;left:0;width:100%;
+    height:var(--nav-h);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 6vw;
+    background:rgba(7,7,7,.92);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    z-index:1000;
+  }
+  .logo{
+    font-family:'Unbounded',sans-serif;font-weight:800;font-size:1.3rem;
+    color:var(--white);text-decoration:none;
+  }
+  .logo span{color:var(--pink);}
+  .nav-links{display:flex;gap:38px;list-style:none;}
+  .nav-links a{
+    text-decoration:none;font-weight:600;font-size:.78rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--white);position:relative;padding:8px 2px;
+    transition:color .25s;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:2px;height:3px;width:0;
+    background:var(--pink);transition:width .3s ease;border-radius:2px;
+  }
+  .nav-links a.active{color:var(--pink);}
+  .nav-links a.active::after{width:100%;}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
+  .burger span{width:26px;height:3px;background:var(--white);border-radius:2px;transition:.3s;}
+  .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+  /* =============================================
+     CONTEÚDO DA PÁGINA
+     — edite tudo abaixo desta linha à vontade —
+     ============================================= */
+  .page{
+    min-height:100vh;
+    padding-top:var(--nav-h);           /* empurra o conteúdo pra baixo da nav */
+    display:flex;align-items:center;
+    justify-content:center;
+    padding-left:7vw;padding-right:7vw;
+  }
+
+  /* Exemplo de conteúdo centrado — apague e coloque o seu */
+  .placeholder{
+    text-align:justify;
+    border:2px dashed rgba(255,255,255,.15);
+    border-radius:16px;
+    padding:60px 40px;
+    max-width:640px;
+    width:100%;
+  }
+  .placeholder .eyebrow{
+    font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;
+    font-weight:700;color:var(--pink);display:block;margin-bottom:14px;
+  }
+  .placeholder h1{
+    font-size:clamp(2rem,5vw,3.4rem);font-weight:800;margin-bottom:16px;
+  }
+  .placeholder p{color:var(--gray);font-size:1rem;line-height:1.6;}
+
+  /* =============================================
+     RESPONSIVO DA NAV
+     ============================================= */
+  @media(max-width:768px){
+    .nav-links{
+      position:fixed;top:var(--nav-h);right:-100%;width:70%;
+      height:calc(100vh - var(--nav-h));
+      background:var(--black);flex-direction:column;gap:0;padding:30px 8vw;
+      transition:right .35s ease;border-left:1px solid rgba(255,255,255,.08);
+    }
+    .nav-links.open{right:0;}
+    .nav-links a{padding:16px 0;font-size:.85rem;display:block;}
+    .burger{display:flex;}
+  }
+</style>
+</head>
+<body>
+    <nav>
+  <a href="index.html" class="logo">POP<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#sobre">About us</a></li>
+    <li><a href="index.html#artigo">Artigo</a></li>
+    <li><a href="index.html#entrevista">Entrevista</a></li>
+    <li><a href="pagina-nova.html" class="active">Livre</a></li>
+    <!-- Adicione mais links aqui se precisar:
+    <li><a href="outra-pagina.html">Nome</a></li>
+    -->
+  </ul>
+  <button class="burger" id="burger" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+    <button id="Publish"><img src="fotosGilda/pena.png" ></button>
+
+
+
+<div id="post"></div>
+
+    <div class="modal" id="modal" >
+            <div class="caixa">
+
+            <h2>Crie seu post aqui!</h2>
+            <p>Tipo de post</p>
+<select id="tipoPost">
+    <option value="musica">🎵 Música</option>
+    <option value="filme">🎬 Filme</option>
+    <option value="serie">📺 Série</option>
+    <option value="livro">📚 Livro</option>
+    <option value="arte">🎨 Arte</option>
+    <option value="jogo">🎮 Jogo</option>
+    <option value="fotografia">📷 Fotografia</option>
+    <option value="moda">👗 Moda</option>
+    <option value="cultura">🌎 Cultura</option>
+    <option value="outro">🎲 Outro</option>
+</select>
+            <p>Título</p>
+            <input type="text" name="" id="titulo" placeholder="Digite seu título.">
+            <p>texto</p>
+            <textarea name="" id="txt" placeholder="Informe sobre oque ocorreu."></textarea>
+            <p>Arquivo(s)</p>
+            <input type="file" name="" id="file" accept="image/*">
+            <p>Humor</p>
+            <select name="" id="humor">
+                    <option value="" disabled>Selecione</option>
+                    <option value="feliz">😀 Feliz</option>
+                    <option value="animado">🥳 Animado</option>
+                    <option value="tranquilo">😌 Tranquilo</option>
+                    <option value="triste">😢 Triste</option>
+                    <option value="cansado">😴 Cansado</option> 
+                    <option value="gag">😶‍🌫️ Gag</option> 
+                    <option value="orgulhoso">😎 Orgulhoso</option>
+                    <option value="nostalgico">🥹 Nostálgico</option>
+            </select>
+        <div class="botoes">
+            <button id="cancelar">Cancelar</button>
+            <button id="publicar">Publicar</button>
+        </div>
+        </div>
+    
+        </div>
+        <script>/* =============================================
+   BLOG DA GILDA — lógica completa, conectada ao
+   backend já existente (mesmo servidor/pool do Diário),
+   falando com a rota /posts-gilda
+   ============================================= */
+
+const modal    = document.getElementById('modal');
+const btnOpen  = document.getElementById('Publish');
+const btnClose = document.getElementById('cancelar');
+const btnPost  = document.getElementById('publicar');
+const postArea = document.getElementById('post');
+
+// Servidor próprio do blog da Gilda (separado do Meu Diário, mesmo banco).
+// TROQUE pela URL real depois que você criar o serviço no Render, ex:
+const API_URL = 'https://meudiario.onrender.com';
+
+// Cloudinary — mesma conta do Diário ('franfds'), preset próprio da Gilda
+const CLOUD_NAME = 'franfds';
+const CLOUD_PRESET_GILDA = 'BlogGilda';
+
+// --- abre / fecha modal ---
+btnOpen.addEventListener('click',  () => modal.classList.add('open'));
+btnClose.addEventListener('click', fecharModal);
+modal.addEventListener('click', e => { if(e.target === modal) fecharModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') fecharModal(); });
+
+function fecharModal(){
+  modal.classList.remove('open');
+}
+
+// --- emoji por tipo de post ---
+const tipoEmoji = {
+  musica:'🎵', filme:'🎬', serie:'📺', livro:'📚',
+  arte:'🎨', jogo:'🎮', fotografia:'📷', moda:'👗',
+  cultura:'🌎', outro:'🎲'
+};
+
+// --- emoji por humor ---
+function humorEmoji(h){
+  const map = {
+    feliz:'# feliz 😀', animado:'# animado🥳', tranquilo:'# tranquilo😌', triste:'# tranquilo😢',
+    cansado:'# cansado😴', gag:'# gag😶‍🌫️', orgulhoso:'# orgulhoso😎', nostalgico:'# nostalgico🥹'
+  };
+  return map[h] || '';
+}
+
+// --- sanitiza texto pro HTML ---
+function escapeHtml(str){
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// --- modo admin: só existe se veio do modal "Surpresa" da index com a senha certa ---
+function isAdmin(){
+  return localStorage.getItem('gildaAdmin') === 'true';
+}
+
+// --- curtidas: só neste navegador (sem backend), guardadas no localStorage ---
+function getCurtidas(){
+  try { return JSON.parse(localStorage.getItem('gilda_curtidas') || '{}'); }
+  catch { return {}; }
+}
+function salvarCurtidas(obj){
+  localStorage.setItem('gilda_curtidas', JSON.stringify(obj));
+}
+
+// --- envia a imagem escolhida pro Cloudinary e devolve a URL ---
+async function enviarImagem(){
+  const arquivo = document.getElementById('file').files[0];
+  if(!arquivo) return "";
+
+  const formData = new FormData();
+  formData.append("file", arquivo);
+  formData.append("upload_preset", CLOUD_PRESET_GILDA);
+
+  const resposta = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+    method: "POST",
+    body: formData,
+  });
+
+  const resultado = await resposta.json();
+  console.log("Cloudinary (Gilda):", resultado);
+  return resultado.secure_url || "";
+}
+
+// --- busca os posts da Gilda no backend (/posts-gilda) e renderiza ---
+async function carregarPosts(){
+  try {
+    const res   = await fetch(`${API_URL}/posts-gilda`);
+    const posts = await res.json();
+
+    postArea.innerHTML = "";
+
+    if(!posts || posts.length === 0){
+      mostrarVazio();
+      return;
+    }
+
+    posts.forEach(post => criarCard(post));
+  } catch (erro) {
+    postArea.innerHTML = `
+      <div class="empty-state">
+        <span>⚠</span>
+        <p>Erro ao carregar os posts.<br>${escapeHtml(String(erro))}</p>
+      </div>`;
+  }
+}
+
+// --- cria o card de um post vindo do servidor ---
+function criarCard(post){
+  const card = document.createElement('div');
+  card.className = 'post-card';
+
+  /* ---- cabeçalho ---- */
+  card.innerHTML = `
+    <div class="post-header">
+      <div class="post-tipo">
+        <span class="tipo-badge">${tipoEmoji[post.tipo_post] || '🎲'}</span>
+        ${post.tipo_post ? post.tipo_post.charAt(0).toUpperCase() + post.tipo_post.slice(1) : ''}
+      </div>
+      <div class="post-meta">
+        ${post.humor ? `<span class="post-humor">${humorEmoji(post.humor)}</span>` : ''}
+        <span class="post-data">${post.criado_em || ''}</span>
+      </div>
+    </div>
+  `;
+
+  /* ---- mídia (1 imagem por post) ---- */
+  if(post.url){
+    const mediaDiv = document.createElement('div');
+    mediaDiv.className = 'post-media single';
+    const item = document.createElement('div');
+    item.className = 'media-item';
+    const img = document.createElement('img');
+    img.src = post.url;
+    img.alt = post.titulo || '';
+    img.loading = 'lazy';
+    item.appendChild(img);
+    mediaDiv.appendChild(item);
+    card.appendChild(mediaDiv);
+  }
+
+  /* ---- corpo ---- */
+  if(post.titulo || post.texto){
+    const body = document.createElement('div');
+    body.className = 'post-body';
+    if(post.titulo) body.innerHTML += `<p class="post-titulo">${escapeHtml(post.titulo)}</p>`;
+    if(post.texto)  body.innerHTML += `<p class="post-texto">${escapeHtml(post.texto)}</p>`;
+
+    const curtidas = getCurtidas();
+    const curtido  = !!curtidas[post.id];
+    body.innerHTML += `
+      <div style="display:flex;align-items:center;gap:14px;margin-top:10px;">
+        <button class="curtir" data-id="${post.id}" style="background:none;border:none;cursor:pointer;font-size:.9rem;display:flex;align-items:center;gap:5px;">
+          <span class="curtir-icone">${curtido ? '❤️' : '🤍'}</span>
+          <span class="curtir-count">${curtido ? 1 : 0}</span>
+        </button>
+        ${isAdmin() ? `<button class="excluir" data-id="${post.id}" style="background:none;border:none;cursor:pointer;font-size:.85rem;">🗑️ Excluir</button>` : ''}
+      </div>`;
+
+    card.appendChild(body);
+  }
+
+  postArea.appendChild(card);
+}
+
+// --- estado vazio ---
+function mostrarVazio(){
+  postArea.innerHTML = `
+    <div class="empty-state">
+      <span>✦</span>
+      <p>Nenhuma entrada ainda.<br>Clique na pena pra começar.</p>
+    </div>`;
+}
+
+// --- publicar post ---
+btnPost.addEventListener('click', async () => {
+  const tipo   = document.getElementById('tipoPost').value;
+  const titulo = document.getElementById('titulo').value.trim();
+  const texto  = document.getElementById('txt').value.trim();
+  const humor  = document.getElementById('humor').value;
+
+  if(!titulo && !texto && document.getElementById('file').files.length === 0){
+    document.getElementById('titulo').focus();
+    return;
+  }
+
+  try {
+    // 1. Envia a imagem para o Cloudinary (preset da Gilda)
+    const urlImagem = await enviarImagem();
+
+    // 2. Monta os dados do post — mesmos nomes de campo que o backend espera
+    const dados = {
+      TipoPost: tipo,
+      TipoHumor: humor,
+      Titulo: titulo,
+      Texto: texto,
+      Url: urlImagem,
+    };
+
+    // 3. Envia para /posts-gilda
+    await fetch(`${API_URL}/posts-gilda`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dados),
+    });
+
+    // 4. Fecha modal e recarrega a lista com o que está salvo no banco
+    limparModal();
+    fecharModal();
+    carregarPosts();
+  } catch (erro) {
+    console.error("Erro ao publicar (Gilda):", erro);
+  }
+});
+
+// --- curtir / descurtir post (só local, sem backend) ---
+postArea.addEventListener('click', (event) => {
+  const btnCurtir = event.target.closest('.curtir');
+  if(btnCurtir){
+    const id = btnCurtir.dataset.id;
+    const curtidas = getCurtidas();
+    const jaCurtiu = !!curtidas[id];
+
+    if(jaCurtiu) delete curtidas[id];
+    else curtidas[id] = true;
+
+    salvarCurtidas(curtidas);
+
+    btnCurtir.querySelector('.curtir-icone').textContent = jaCurtiu ? '🤍' : '❤️';
+    btnCurtir.querySelector('.curtir-count').textContent = jaCurtiu ? 0 : 1;
+  }
+});
+
+// --- excluir post (só aparece em modo admin) ---
+postArea.addEventListener('click', async (event) => {
+  if(event.target.classList.contains('excluir')){
+    if(confirm('Deseja excluir este post? Essa ação não pode ser desfeita.')){
+      try {
+        const id = event.target.dataset.id;
+        await fetch(`${API_URL}/posts-gilda/${id}`, { method: "DELETE" });
+        carregarPosts();
+      } catch (erro) {
+        console.error("Erro ao excluir (Gilda):", erro);
+      }
+    }
+  }
+});
+
+// --- limpa os campos após publicar ---
+function limparModal(){
+  document.getElementById('titulo').value    = '';
+  document.getElementById('txt').value       = '';
+  document.getElementById('file').value      = '';
+  document.getElementById('humor').value     = '';
+  document.getElementById('tipoPost').value  = 'musica';
+}
+
+// --- nav burger ---
+const burger   = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    burger.classList.remove('open');
+    navLinks.classList.remove('open');
+  });
+});
+
+// --- inicialização: busca os posts já salvos no banco ---
+carregarPosts();
+        </script>
+</body>
+</html>

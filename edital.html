@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POP. — Título da página</title>
+<link rel="icon" href="./fotosGilda/Pop.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* =============================================
+     VARIÁVEIS — mesmas do site principal
+     ============================================= */
+     @view-transition{
+        navigation: auto
+     }
+     ::view-transition {
+        animation-duration: 0.4s;
+     }
+  :root{
+    --black:#070707;
+    --white:#f7f7f2;
+    --pink:#ff2bd6;
+    --green:#39ff14;
+    --gray:#9a9a9a;
+    --nav-h:78px;        /* altura da nav — não altere */
+  }
+
+@keyframes aparecer {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+} 
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--black);   /* troque por var(--white) se quiser fundo claro */
+    color:var(--white);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  h1,h2,h3{font-family:'Unbounded',sans-serif;}
+
+  /* =============================================
+     NAV FIXA — não mexa aqui
+     ============================================= */
+  nav{
+    position:fixed;top:0;left:0;width:100%;
+    height:var(--nav-h);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 6vw;
+    background:rgba(7,7,7,.92);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    z-index:1000;
+  }
+  .logo{
+    font-family:'Unbounded',sans-serif;font-weight:800;font-size:1.3rem;
+    color:var(--white);text-decoration:none;
+  }
+  .logo span{color:var(--pink);}
+  .nav-links{display:flex;gap:38px;list-style:none;}
+  .nav-links a{
+    text-decoration:none;font-weight:600;font-size:.78rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--white);position:relative;padding:8px 2px;
+    transition:color .25s;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:2px;height:3px;width:0;
+    background:var(--pink);transition:width .3s ease;border-radius:2px;
+  }
+  .nav-links a.active{color:var(--pink);}
+  .nav-links a.active::after{width:100%;}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
+  .burger span{width:26px;height:3px;background:var(--white);border-radius:2px;transition:.3s;}
+  .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+  /* =============================================
+     CONTEÚDO DA PÁGINA
+     — edite tudo abaixo desta linha à vontade —
+     ============================================= */
+  .page{
+    min-height:100vh;
+    padding-top:var(--nav-h);           /* empurra o conteúdo pra baixo da nav */
+    display:flex;align-items:center;
+    justify-content:center;
+    padding-left:7vw;padding-right:7vw;
+  }
+
+  /* Exemplo de conteúdo centrado — apague e coloque o seu */
+  .placeholder{
+    text-align:justify;
+    border:2px dashed rgba(255,255,255,.15);
+    border-radius:16px;
+    padding:60px 40px;
+    max-width:640px;
+    width:100%;
+  }
+  .placeholder .eyebrow{
+    font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;
+    font-weight:700;color:var(--pink);display:block;margin-bottom:14px;
+  }
+  .placeholder h1{
+    font-size:clamp(2rem,5vw,3.4rem);font-weight:800;margin-bottom:16px;
+  }
+  .placeholder p{color:var(--gray);font-size:1rem;line-height:1.6;}
+
+  /* =============================================
+     RESPONSIVO DA NAV
+     ============================================= */
+  @media(max-width:768px){
+    .nav-links{
+      position:fixed;top:var(--nav-h);right:-100%;width:70%;
+      height:calc(100vh - var(--nav-h));
+      background:var(--black);flex-direction:column;gap:0;padding:30px 8vw;
+      transition:right .35s ease;border-left:1px solid rgba(255,255,255,.08);
+    }
+    .nav-links.open{right:0;}
+    .nav-links a{padding:16px 0;font-size:.85rem;display:block;}
+    .burger{display:flex;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ==========================================
+     NAV — atualize os hrefs para os seus links
+     ========================================== -->
+<nav>
+  <a href="index.html" class="logo">POP<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#sobre">About us</a></li>
+    <li><a href="index.html#artigo">Artigo</a></li>
+    <li><a href="index.html#entrevista">Entrevista</a></li>
+    <li><a href="pagina-nova.html" class="active">Livre</a></li>
+    <!-- Adicione mais links aqui se precisar:
+    <li><a href="outra-pagina.html">Nome</a></li>
+    -->
+  </ul>
+  <button class="burger" id="burger" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ==========================================
+     CONTEÚDO — substitua o bloco abaixo
+     pelo seu conteúdo real
+     ========================================== -->
+<main class="page">
+
+  <!-- APAGUE ESTE BLOCO E COLOQUE O SEU CONTEÚDO -->
+  <div class="placeholder">
+    <span class="eyebrow">Edital</span>
+    <h1>Apresentação<br>do nosso site</h1>
+    <p>Este blog nasce com a missão de ir além do óbvio. Não queremos apenas listar as músicas, filmes, tendências de moda e livros do momento; nosso objetivo é resgatar e analisar os conteúdos atemporais que realmente marcam a cultura pop — afinal, ela é complexa demais para ser resumida a um único hit ou a um meme passageiro. Não estamos aqui para entregar listas aleatórias ou notícias vazias que não agregam ao seu dia, mas para expressar nossa opinião real e comentar sobre o mundo atual de forma verdadeira e crítica. Queremos fazer análises que te façam questionar, mas que também te entretenham e arranquem um sorriso sem que você perceba.
+Nosso público é plural e aberto a todos: abraçamos desde os fãs de carteirinha da Beyoncé e da Billie Eilish até aqueles com gostos mais exóticos, passando por quem quer conhecer melhor os bastidores de produções audiovisuais e movimentos que impactaram a nossa sociedade.
+Focados em quatro pilares principais — <b>Música, Cinema, Moda e Literatura</b> —, nossa maior expectativa é que este projeto seja uma via de mão dupla. Um espaço onde nós, como criadores, e vocês, como leitores, possamos aprender, debater e nos aprofundar cada vez mais no que nos move. Estamos de olho nas notícias dos mais diferentes universos, sempre prontos para ouvir vocês e trazer novas perspectivas!
+</p>
+  </div>
+  <!-- FIM DO BLOCO DE EXEMPLO -->
+
+</main>
+
+<!-- ==========================================
+     SCRIPT DA NAV — não mexa aqui
+     ========================================== -->
+<script>
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  // Fecha o menu mobile ao clicar em um link
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('open');
+      navLinks.classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
