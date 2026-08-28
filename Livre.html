@@ -442,6 +442,18 @@
     .nav-links a{padding:16px 0;font-size:.85rem;display:block;}
     .burger{display:flex;}
   }
+  #Publish{
+  position:fixed;
+  right:32px;bottom:32px;left:auto;top:auto;
+  width:56px;height:56px;
+  border-radius:50%;
+  background:var(--pink);
+  border:3px solid var(--black);
+  box-shadow:4px 4px 0 var(--black);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:900;
+  transition:transform .2s,box-shadow .2s;
+}
 </style>
 </head>
 <body>
@@ -655,12 +667,14 @@ function criarCard(post){
   const acoes = document.createElement('div');
   acoes.className = 'post-acoes';
   acoes.innerHTML = `
-    <button class="btn-curtir" data-id="${post.id}">
+
+    ${isAdmin() ? `<button class="btn-excluir-post" data-id="${post.id}">🗑️ Excluir</button>` : ''}
+        <button class="btn-curtir" data-id="${post.id}">
       <span class="curtir-icone">❤️</span>
       <span class="curtir-count">${post.curtidas || 0}</span>
     </button>
-    ${isAdmin() ? `<button class="btn-excluir-post" data-id="${post.id}">🗑️ Excluir</button>` : ''}
-  `;
+    `
+  ;
   card.appendChild(acoes);
 
   postArea.appendChild(card);
