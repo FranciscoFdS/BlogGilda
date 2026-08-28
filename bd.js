@@ -1,7 +1,7 @@
 import dotenv from 'dotenv'
 import mysql2 from 'mysql2/promise'
 
-dotenv.config()
+    dotenv.config({ path: '.env' });
 console.log("URI DO BANCO (Gilda):", process.env.URI ? "carregada" : "FALTANDO");
 
 // Mesmo banco MySQL do Meu Diário, mas pool própria deste servidor.
