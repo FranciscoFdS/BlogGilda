@@ -12,7 +12,7 @@ app.use(express.json());
 app.get("/posts-gilda", async (req, res) => {
   try {
     const [posts] = await pool.query(`
-      SELECT id, titulo, texto, url, humor, tipo_post, DATE_FORMAT(criado_em, '%d/%m/%Y às %H:%i') AS criado_em 
+      SELECT id, titulo, texto, url, humor, tipo_post, curtidas, DATE_FORMAT(criado_em, '%d/%m/%Y às %H:%i') AS criado_em 
       FROM posts_gilda 
       ORDER BY id DESC
     `);
@@ -20,6 +20,26 @@ app.get("/posts-gilda", async (req, res) => {
   } catch (erro) {
     console.error("Erro em pegar posts da Gilda: ", erro);
     res.status(500).json({ erro: "Erro ao buscar posts" });
+  }
+});
+
+// PATCH — incrementa a curtida de um post (cada clique soma +1)
+app.patch("/posts-gilda/:id/curtir", async (req, res) => {
+  try {
+    const { id } = req.params;
+    await pool.query(
+      `UPDATE posts_gilda SET curtidas = curtidas + 1 WHERE id = ?`, [id]
+    );
+    const [linhas] = await pool.query(
+      `SELECT curtidas FROM posts_gilda WHERE id = ?`, [id]
+    );
+    if (linhas.length === 0) {
+      return res.status(404).json({ erro: "Post não encontrado" });
+    }
+    res.json({ curtidas: linhas[0].curtidas });
+  } catch (erro) {
+    console.error("Erro ao curtir:", erro);
+    res.status(500).json({ erro: "Erro ao curtir o post" });
   }
 });
 
