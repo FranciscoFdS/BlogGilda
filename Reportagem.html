@@ -316,11 +316,15 @@ p{text-align:justify;}
 
   /* ── RESPONSIVO ── */
   @media(max-width:900px) {
+    body { zoom:1; }
     .img-sangrada { width:calc(100% + 12vw); margin:44px -6vw; }
     .img-galeria { grid-template-columns:repeat(2,1fr); }
     .data-highlight { flex-direction:column; text-align:center; gap:10px; }
   }
   @media(max-width:768px) {
+    body { zoom:1; }
+  
+  
     .nav-links {
       position:fixed; top:var(--nav-h); right:-100%; width:70%;
       height:calc(100vh - var(--nav-h)); background:var(--black);
