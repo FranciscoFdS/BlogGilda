@@ -11,5 +11,5 @@ console.log("URI DO BANCO (Gilda):", process.env.URI ? "carregada" : "FALTANDO")
 export const pool = mysql2.createPool({
     uri: process.env.URI,
     waitForConnections: true,
-    connectionLimit: 15, // dividido com o servidor do Diário (que também usa o mesmo banco)
+    connectionLimit: 34, // dividido com o servidor do Diário (que também usa o mesmo banco)
 })
