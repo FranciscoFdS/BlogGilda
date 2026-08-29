@@ -156,6 +156,87 @@
     font-size:.6rem;font-weight:800;letter-spacing:.22em;
     text-transform:uppercase;color:var(--pink);
   }
+/* ================================
+   🎧 POP AUDIO PLAYER
+   Preto + Rosa + Verde Neon
+================================ */
+
+.audio-player {
+    width: 100%;
+    max-width: 520px;
+    margin: 20px auto;
+    padding: 18px;
+    box-sizing: border-box;
+    background: #000000;
+    border: 2px solid #ff2fa3;
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 8px #ff2fa3,
+        0 0 20px rgba(255, 47, 163, 0.35),
+        inset 0 0 20px rgba(57, 255, 20, 0.05);
+
+    font-family: 'Inter',sans-serif;
+}
+
+/* Título */
+
+.audio-player-title {
+    color: #39ff14;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+/* Controles */
+
+.audio-player audio {
+    width: 100%;
+    height: 45px;
+}
+
+/* Chrome / Edge */
+
+.audio-player audio::-webkit-media-controls-panel {
+    background: #f7f7f7;
+}
+
+.audio-player audio::-webkit-media-controls-play-button {
+    background-color: #39ff14;
+    border-radius: 50%;
+}
+
+.audio-player audio::-webkit-media-controls-current-time-display,
+.audio-player audio::-webkit-media-controls-time-remaining-display {
+    color: #ff2fa3;
+}
+
+.audio-player audio::-webkit-media-controls-timeline {
+    background-color: #fcf9f9;
+    border-radius: 10px;
+}
+
+.audio-player audio::-webkit-media-controls-volume-slider {
+    accent-color: #39ff14;
+}
+
+/* Efeito externo */
+
+.audio-player::before {
+    content: "♫  NOW PLAYING";
+    display: block;
+
+    color: #ff2fa3;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    margin-bottom: 6px;
+}
+
+/* Hover */
 
   /* badge de categoria */
   .fr-cat{
@@ -261,11 +342,50 @@
   #entrevista{background:var(--white);color:var(--black);}
   #entrevista .eyebrow{color:var(--green);background:var(--black);padding:4px 12px;border-radius:6px;}
   #entrevista .stamp{background:var(--green);color:var(--black);}
-  .qa-wrap{max-width:680px;margin:0 auto;width:100%;}
-  .qa{display:flex;flex-direction:column;gap:24px;}
+
+  /* áudio + chat lado a lado, áudio fixo à esquerda */
+  .qa-wrap{
+    max-width:820px;margin:0 auto;width:100%;
+    display:flex;gap:26px;align-items:flex-start;
+  }
+
+  /* player de áudio: fica à direita, acompanha a rolagem do chat */
+  .qa-wrap > audio{
+    flex:none;
+    align-self:flex-start;
+    position:sticky;top:calc(var(--nav-h) + 20px);
+    width:230px;
+    order:2; /* joga o áudio pro lado direito */
+  }
+  .qa-wrap > .qa{
+    order:1; /* chat fica à esquerda */
+  }
+
+  /* container do chat — rolagem própria (mini-scroll), sem estourar a seção */
+  .qa{
+    display:flex;flex-direction:column;gap:18px;
+    flex:1;min-width:0;
+    max-height:calc(100vh - var(--nav-h) - 120px);
+    overflow-y:auto;
+    padding-right:12px;
+    scrollbar-width:thin;
+    scrollbar-color:var(--pink) transparent;
+  }
+  .qa::-webkit-scrollbar{width:6px;}
+  .qa::-webkit-scrollbar-track{background:transparent;}
+  .qa::-webkit-scrollbar-thumb{background:var(--pink);border-radius:999px;}
+
   .row{display:flex;gap:12px;align-items:flex-end;}
   .row.r-q{flex-direction:row-reverse;}
-  .avatar{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:.72rem;}
+
+  /* avatar agora é um "crachá" com o nome, não só uma letra fixa */
+  .avatar{
+    min-width:34px;height:34px;
+    padding:0 12px;border-radius:999px;
+    flex:none;display:flex;align-items:center;justify-content:center;
+    font-family:'Unbounded',sans-serif;font-weight:800;font-size:.68rem;
+    white-space:nowrap;letter-spacing:.02em;
+  }
   .av-q{background:var(--pink);color:var(--black);}
   .av-a{background:var(--black);color:var(--green);}
   .bubble{padding:16px 22px;border-radius:18px;max-width:78%;font-size:.96rem;line-height:1.55;}
@@ -311,9 +431,10 @@
     .article-head{font-size:clamp(1.7rem,8vw,2.5rem);}
     .article-body{grid-template-columns:1fr;gap:20px;}
     .article-body p{font-size:.9rem;}
-    .qa-wrap{width:100%;}
-    .bubble{max-width:82%;padding:13px 16px;font-size:.88rem;}
-    .livre-head{font-size:clamp(1.8rem,8vw,2.6rem);}
+    .qa-wrap{width:100%;flex-direction:column;gap:16px;}
+    .qa-wrap > audio{position:static;width:100%;align-self:stretch;}
+    .qa{max-height:55vh;}
+    .bubble{max-width:82%;padding:13px 16px;font-size:.88rem;}    .livre-head{font-size:clamp(1.8rem,8vw,2.6rem);}
     .livre-sub{margin-bottom:28px;}
 
     /* card em destaque: no mobile vai pra baixo do título */
@@ -387,7 +508,7 @@
       <div class="photo-wrap"><img src="fotosGilda/FJ.jpg" alt="Foto de Francisco"></div>
       <div class="pc-info">
         <h3>Francisco A.</h3>
-        <p class="pc-role">Front-End & Designer</p>
+        <p class="pc-role">Full stack & Designer</p>
         <p class="pc-desc">Aquele amigo que enxerga a arte como uma forma de descobrir novos mundos. Apaixonado por pop alternativo e por diferentes fandoms.</p>
       </div>
     </div>
@@ -455,25 +576,227 @@
   <div class="stamp">PAPO<br>RETO</div>
   <span class="eyebrow">04 — entrevista</span>
   <div class="qa-wrap">
+    <!-- ÁUDIO DA ENTREVISTA: troque o src abaixo pelo arquivo real quando tiver.
+    ```html
+
+```
+     Coloque o .mp3 numa pasta "audio" na raiz do projeto (crie se não existir)
+         e aponte o caminho pra ele, ex: ./audio/entrevista-ana-maria.mp3 -->
+
     <div class="qa">
-      <div class="row r-q">
-        <div class="avatar av-q">P</div>
-        <div class="bubble b-q">Trecho da entrevista... entrevistador</div>
-      </div>
-      <div class="row">
-        <div class="avatar av-a">R</div>
-        <div class="bubble b-a">Trecho da entrevista... entrevistado</div>
-      </div>
-      <div class="row r-q">
-        <div class="avatar av-q">P</div>
-        <div class="bubble b-q">Trecho da entrevista... entrevistador</div>
-      </div>
-      <div class="row">
-        <div class="avatar av-a">R</div>
-        <div class="bubble b-a">Trecho da entrevista... entrevistado</div>
-      </div>
+
+  <div class="audio-player">
+    <div class="audio-player-title">
+      ENTREVISTA COM ANA MARIA MELO
+    </div>
+
+    <audio controls>
+      <source src="./fotosGilda/Leticia.mp3" type="audio/mp3">
+      Seu navegador não suporta áudio.
+    </audio>
+  </div>
+
+  <!-- APRESENTAÇÃO -->
+
+  <div class="row r-q">
+    <div class="avatar av-q">L</div>
+    <div class="bubble b-q">
+      Letícia: Oi, bom dia! Eu sou a Letícia Miranda Melo, uma aluna do IFNMG, e estou aqui para entrevistar a Ana Maria Melo, escritora nacional. É um prazer estar aqui com você hoje. Por favor, se apresente para a gente.
     </div>
   </div>
+
+  <div class="row">
+    <div class="avatar av-a">A</div>
+    <div class="bubble b-a">
+      Ana Maria: Oi, Letícia, também é um prazer estar aqui com vocês hoje. Então, como você já falou, meu nome é Ana Maria Melo, eu sou escritora de fantasias, especificamente. Também sou estudante universitária, faço Arqueologia, e sou sua irmã, né?
+    </div>
+  </div>
+
+  <div class="row r-q">
+    <div class="avatar av-q">L</div>
+    <div class="bubble b-q">
+      Letícia: Pois é. Enfim, eu vou fazer algumas perguntas para você para ter tanto a sua opinião sobre a cultura pop nacional e internacional, e também um pouco sobre o seu livro.
+    </div>
+  </div>
+
+
+  <!-- INFLUÊNCIAS E PROCESSO CRIATIVO -->
+
+  <div class="row r-q">
+    <div class="avatar av-q">L</div>
+    <div class="bubble b-q">
+      Letícia: Como fã e leitora de cultura pop, de que forma filmes, séries ou músicas influenciaram a sua escrita do seu primeiro livro?
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="avatar av-a">A</div>
+    <div class="bubble b-a">
+      Ana Maria: Em geral, no primeiro livro não fui tão influenciada assim. Apesar de que durante a escrita eu ouvi muita música, principalmente músicas melancólicas e tristes, para me ajudar a ambientar um pouco. Mas eu não gosto muito de usar referências diretas. Eu gosto às vezes de pegar algo que eu já vi e mudar, sabe? Tipo: "Nossa, eu vi algo que achei interessante em um filme e falo: não, quero dar um outro final, e se fosse de outra forma?". Às vezes eu costumo acrescentar isso de algumas formas ou outras nos meus livros.
+    </div>
+  </div>
+
+  <div class="row r-q">
+    <div class="avatar av-q">L</div>
+    <div class="bubble b-q">
+      Letícia: Você lembra de alguma referência que você usou nos seus contos ou no seu livro?
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="avatar av-a">A</div>
+    <div class="bubble b-a">
+      Ana Maria: Bem, eu trabalhei muito com a ideia do que seria um fantasma. Para a cultura popular, um fantasma seria uma pessoa morta com aquela aparência de espectro. Eu queria dar um novo "tchan". Também acredito que eu tenha trabalhado com a ideia de zumbis, então meio que misturei os dois, já que a protagonista está morta, no primeiro livro, A Rainha Fantasma.
+      <br><br>
+      Nos contos, como eu queria algo mais leve e mais divertidinho, o enredo é que uma bruxa acaba adotando um bicho-papão e eles acabam vivendo algumas coisas juntos, aprendem a ser uma família. E essa é a mensagem: que família não necessariamente é de sangue.
+    </div>
+  </div>
+
+
+  <!-- CULTURA POP E LITERATURA NACIONAL -->
+
+  <div class="row r-q">
+    <div class="avatar av-q">L</div>
+    <div class="bubble b-q">
+      Letícia: Você percebe alguma diferença na forma como os leitores jovens consomem os contos e livros nacionais em comparação às produções de cultura pop estrangeiras?
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="avatar av-a">A</div>
+    <div class="bubble b-a">
+      Ana Maria: Sim. Infelizmente é uma realidade que no Brasil o que é mais consumido é o que vem de fora. É algo que na verdade causa muita discussão no meio literário, de como acaba que os leitores aceitam muita coisa dos livros que vêm de fora e quando vão ler coisas nacionais, eles criticam coisas que o pessoal gringo faz também, enquanto quando leem eles, não criticam.
+      <br><br>
+      Mas é uma realidade que está aos poucos mudando. Cada vez mais a gente está vendo que o mercado nacional literário tem o seu valor.
+    </div>
+  </div>
+
+  <div class="row r-q">
+    <div class="avatar av-q">L</div>
+    <div class="bubble b-q">
+      Letícia: Você pode dar algumas indicações de escritores brasileiros e obras brasileiras para influenciar o povo a ler mais?
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="avatar av-a">A</div>
+    <div class="bubble b-a">
+      Ana Maria: Bem, além dos clássicos, como Machado de Assis, Pedro Bandeira, Clarice Lispector, que são livros muito importantes e muito bons de serem lidos, nós temos também o mercado mais independente, mais atual, mais para o público jovem.
+      <br><br>
+      Eu, pessoalmente, gosto muito da Thaís Boito, também escritora de fantasia. Tem a Mariana Lucioli, que escreve fantasia também... Enfim, na verdade acho que só consigo dar dicas sobre fantasia, porque é o que eu leio, praticamente.
+    </div>
+  </div>
+
+  <div class="row r-q">
+    <div class="avatar av-q">L</div>
+    <div class="bubble b-q">
+      Letícia: Na sua visão, a literatura brasileira contemporânea já conquistou o seu espaço dentro da cultura pop nacional ou o público brasileiro ainda prefere consumir histórias e referências que vêm de fora?
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="avatar av-a">A</div>
+    <div class="bubble b-a">
+      Ana Maria: Como eu já mencionei, o pessoal ainda prefere o que vem de fora. O público brasileiro é extremamente influenciável pelo que é feito nos Estados Unidos, especificamente.
+    </div>
+  </div>
+
+  <div class="row r-q">
+    <div class="avatar av-q">L</div>
+    <div class="bubble b-q">
+      Letícia: Muito triste, né? Mas acontece. Ainda bem que, como você falou, essa realidade está mudando.
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="avatar av-a">A</div>
+    <div class="bubble b-a">
+      Ana Maria: É, devagar, mas...
+    </div>
+  </div>
+
+  <div class="row r-q">
+    <div class="avatar av-q">L</div>
+    <div class="bubble b-q">
+      Letícia: Um passo de cada vez, né? Que conselho você daria para os jovens leitores e estudantes que também sonham em escrever histórias e fazer parte do cenário cultural brasileiro?
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="avatar av-a">A</div>
+    <div class="bubble b-a">
+      Ana Maria: Para mim, a escrita é um hobby, não planejo fazer isso da minha profissão. Eu escrevo porque eu gosto. E eu acho que, independentemente de você querer fazer isso sua profissão, tem que ser assim: você tem que escrever para você.
+      <br><br>
+      Então, só escreva. Escreva mesmo que fique ruim, mesmo que você não goste, porque sempre dá para consertar depois. A escrita é um processo.
+    </div>
+  </div>
+
+
+  <!-- OBRAS E PROJETOS FUTUROS -->
+
+  <div class="row r-q">
+    <div class="avatar av-q">L</div>
+    <div class="bubble b-q">
+      Letícia: Pensando no seu livro, para quem você acha que escreveu essa história? E quando a pessoa terminar de ler a última página, qual sentimento você espera que ela guarde?
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="avatar av-a">A</div>
+    <div class="bubble b-a">
+      Ana Maria: Bem, A Rainha Fantasma foi escrito para ser um livro sobre esperança. Esperança sobre o amor, esperança sobre a felicidade, o desejo de liberdade...
+      <br><br>
+      É um livro que ele é levemente melancólico e eu queria passar essa mensagem. Até mesmo na dedicatória dele, eu queria um livro sobre perda, mas também sobre esperança, e eu acredito que seja isso que a pessoa vai sentir no final.
+      <br><br>
+      Já os contos, como o intuito era fazer algo mais leve e mais divertidinho, o enredo é que uma bruxa acaba adotando um bicho-papão e eles acabam vivendo algumas coisas juntos, aprendem a ser uma família. E essa é a mensagem: que família não necessariamente é de sangue.
+    </div>
+  </div>
+
+  <div class="row r-q">
+    <div class="avatar av-q">L</div>
+    <div class="bubble b-q">
+      Letícia: E agora a última pergunta para a gente finalizar: diga um pouco sobre seus projetos futuros. O que está na sua mente? O que você está escrevendo agora? Qual o tema? O que a gente pode esperar por vir?
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="avatar av-a">A</div>
+    <div class="bubble b-a">
+      Ana Maria: Bem, atualmente eu estou trabalhando em dois projetos.
+      <br><br>
+      O primeiro é um livro mais político, que eu já estou trabalhando nele desde 2022, se eu me lembro bem. É um projeto muito político, é um projeto grande e não exatamente focado para o público jovem. Então está sendo um desafio, principalmente agora que eu estou reescrevendo.
+      <br><br>
+      Então vai sair algum dia, não planejo desistir, mas é um projeto que ainda vai levar um tempo, porque é uma ideia sobre amadurecimento, então precisa desses anos.
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="avatar av-a">A</div>
+    <div class="bubble b-a">
+      Ana Maria: Quanto ao segundo, agora eu estou trabalhando em um projeto mais atual, que eu comecei tem pouco tempo e que eu devo terminar ainda este ano, que vai contar sobre uma mulher, uma historiadora, que tem que voltar ao Brasil depois que o pai dela é assassinado.
+      <br><br>
+      Então ela, junto com o policial que está investigando o caso, vai ter que descobrir o que aconteceu e também lidar com alguns problemas mágicos. Vai ser uma pegada bem de mistério com suspense, uma coisa diferente do que eu estou habituada.
+    </div>
+  </div>
+
+
+  <!-- ENCERRAMENTO -->
+
+  <div class="row r-q">
+    <div class="avatar av-q">L</div>
+    <div class="bubble b-q">
+      Letícia: Oh, muito bom! Muito legal. Acho que deixou muitas pessoas realmente bem empolgadas. Meus colegas aqui que são fãs estão bem empolgados para saber e ler o que vem no futuro. Foram essas as perguntas, obrigada pela entrevista.
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="avatar av-a">A</div>
+    <div class="bubble b-a">
+      Ana Maria: Eu que agradeço!
+    </div>
+  </div>
+
+</div>
 </section>
 
 <!-- LIVRE -->
@@ -483,10 +806,10 @@
   <h2 class="livre-head">Espaço aberto.</h2>
   <p class="livre-sub">Infelizmente, acabou por aqui :(<br>Conheça mais sobre a cultura pop com isso que separamos para você!</p>
   <div class="free-grid">
-    <div class="card"><a href="https://open.spotify.com/playlist/2Erhttps://pin.it/5pc1bSEGLLsWQdLmPoi8gBa8zrvH?si=5HBktD4BSY20dqtZVRdSwg&pt=a96111213e2df277593d551935fc79b3&pi=fxRzhC3KQgCOH" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><h3>Playlist</h3><p>Uma trilha sonora pra acompanhar a navegação.</p></a></div>
+    <div class="card"><a href="https://open.spotify.com/playlist/2ErLsWQdLmPoi8gBa8zrvH?si=5CS17I6FSsiMLlF0We43vg&utm_source=copy-link&pi=fHx0AmYsRxujx" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><h3>Playlist</h3><p>Uma trilha sonora pra acompanhar a navegação.</p></a></div>
     <div class="card"><a href="https://pin.it/5pc1bSEGL" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><h3>Galeria</h3><p>Imagens e referências visuais do projeto.</p></a></div>
     <div class="card"><a href="Noticia.html" style="text-decoration:none;"><h3>Notícias</h3><p>Um lugarzinho para se aprofundar nessa cultura maravilhosa.</p></a></div>
-    <div class="card"><a href="Livre.html" id="btnSurpresa" style="text-decoration:none;"><h3>Surpresa</h3><p>Vindo aí...</p></a></div>
+    <div class="card"><a href="Livre.html" id="btnSurpresa" style="text-decoration:none;"><h3>Surpresa</h3><p>Mostre você também o que pensa!</p></a></div>
   </div>
 </section>
 
@@ -558,7 +881,6 @@
   <div class="caixa-surpresa">
     <button id="fecharSurpresa" aria-label="Fechar">×</button>
     <h2>Surpresa 👀</h2>
-    <p class="sub">Entre no blog da Gilda. Só visualizar e postar, ou entrar como admin pra também apagar posts?</p>
     <div class="linha-acesso">
       <button id="btnEntrarNormal">Entrar</button>
       <button id="btnEngrenagem" title="Modo admin">⚙</button>

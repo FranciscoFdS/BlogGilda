@@ -245,6 +245,7 @@
       opacity: 0;
       transform: translateY(18px);
       animation: aparecer .45s ease forwards;
+
     }
 
     .post-card:nth-child(odd) {
@@ -292,7 +293,7 @@
     }
 
     .post-humor {
-      font-size: 1.1rem;
+      font-size: 1rem;
     }
 
     .post-data {
@@ -401,7 +402,9 @@
    BARRA DE AÇÕES — estilo rede social
    ============================================= */
     .post-acoes {
-      display: flex;
+       width: 100%;
+    display: flex;
+    justify-content: flex-end;
       align-items: center;
       gap: 16px;
       padding: 10px 18px 14px;
@@ -842,7 +845,7 @@
       <input type="text" name="" id="titulo" placeholder="Digite seu título.">
       <p>texto</p>
       <textarea name="" id="txt" placeholder="Informe sobre oque ocorreu."></textarea>
-      <p>Arquivo(s)</p>
+      <p>Imagem</p>
       <input type="file" name="" id="file" accept="image/*">
       <p>Humor</p>
       <select name="" id="humor">
