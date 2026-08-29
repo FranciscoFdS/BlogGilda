@@ -25,6 +25,7 @@
   *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
   body {
+    zoom: 1.25;
     font-family:'Inter',sans-serif;
     background:var(--black); color:var(--white);
     overflow-x:hidden;
@@ -34,6 +35,7 @@
 p{text-align:justify;}
   /* ── NAV ── */
   nav {
+    zoom:0.8;
     position:fixed; top:0; left:0; width:100%;
     height:var(--nav-h);
     display:flex; align-items:center; justify-content:space-between;
@@ -65,6 +67,7 @@ p{text-align:justify;}
 
   /* ── BARRA DE PROGRESSO ── */
   .reading-progress {
+    zoom:0.8;
     position:fixed; top:var(--nav-h); left:0;
     width:0%; height:3px;
     background:var(--green); z-index:999;
@@ -273,7 +276,19 @@ p{text-align:justify;}
   .context-box p {
     font-size:.88rem; line-height:1.65; color:#bbb; margin-bottom:0;
   }
+  /* ── DESTAQUES DO TEXTO ── */
+.report-text .destaque {
+  color: var(--pink);
+  font-weight: 800;
+}
 
+.report-text .destaque.verde {
+  color: var(--green);
+}
+
+.report-text .destaque.rosa {
+  color: var(--pink);
+}
   /* ── DIVISOR ── */
   .report-divider {
     display:flex; align-items:center; gap:16px; margin:50px 0;
@@ -332,9 +347,9 @@ p{text-align:justify;}
   <ul class="nav-links" id="navLinks">
     <li><a href="index.html">Home</a></li>
     <li><a href="index.html#sobre">About us</a></li>
-    <li><a href="noticias.html">Notícias</a></li>
-    <li><a href="reportagem.html" class="active">Reportagem</a></li>
-    <li><a href="pagina-nova.html">Livre</a></li>
+    <li><a href="Noticia.html">Notícias</a></li>
+    <li><a href="Reportagem.html" class="active">Reportagem</a></li>
+    <li><a href="index.html#livre">Livre</a></li>
   </ul>
   <button class="burger" id="burger" aria-label="menu">
     <span></span><span></span><span></span>
@@ -376,93 +391,64 @@ p{text-align:justify;}
   <div class="report-text">
 
     <!-- Drop cap automático no primeiro parágrafo -->
-    <p>Cerca de 1,3 milhão de empregos diretos, R$203,9 bilhões movimentados e até 10% das emissões globais de carbono: a moda está longe de ser apenas desfile na passarela. Ao longo da história, roupas, cabelos e acessórios foram usados como instrumentos de identidade, resistência e protesto político. Nos Estados Unidos, por exemplo, a estética dos Panteras Negras foi símbolo de resistência e orgulho negro. Já o movimento feminista contra os concursos de beleza, como o Miss América de 1968, questionou a objetificação da mulher e a imposição de padrões de beleza. Ao abrir o seu guarda-roupa e escolher qualquer roupa, saiba que não é apenas um pedaço de tecido que usará, mas também uma forma de expressar valores, identidade e posicionamento. É nesse sentido que a moda ocupa um espaço nas relações sociais e de poder, impactando a vida individual e coletiva.
+
+<p><strong class="destaque verde">Cerca de 1,3 milhão de empregos diretos</strong>, <strong class="destaque rosa">R$203,9 bilhões movimentados</strong> e até <strong class="destaque verde">10% das emissões globais de carbono</strong>: a moda está longe de ser apenas desfile na passarela. Ao longo da história, roupas, cabelos e acessórios foram usados como instrumentos de identidade, resistência e protesto político. Nos Estados Unidos, por exemplo, a estética dos <strong class="destaque rosa">Panteras Negras</strong> foi símbolo de resistência e orgulho negro. Já o movimento feminista contra os concursos de beleza, como o <strong class="destaque rosa">Miss América de 1968</strong>, questionou a objetificação da mulher e a imposição de padrões de beleza. Ao abrir o seu guarda-roupa e escolher qualquer roupa, saiba que não é apenas um pedaço de tecido que usará, mas também uma forma de expressar valores, identidade e posicionamento. É nesse sentido que a moda ocupa um espaço nas relações sociais e de poder, impactando a vida individual e coletiva.
+
 </p>
 
-    <p>De maneira ampla, sem restringir ao conceito de governo, a política pode ser entendida como um conjunto de atividades humanas voltadas para a organização da sociedade, prática de poder, controle e garantia de direitos. Assim, práticas relacionadas a esse conjunto podem assumir caráter político, sem estar diretamente ligado ao Estado.
-</p>
-    <figure class="img-sangrada">
-      <img src="./fotosGilda/PROTESTO.jpeg" alt="[movimento feminista contra os concursos de beleza]">
-      <figcaption>[movimento feminista contra os concursos de beleza — crédito: Pinterest]</figcaption>
-    </figure>
-    <!-- IMAGEM SANGRADA (ocupa tela toda)
-    <figure class="img-sangrada">
-      <img src="[URL]" alt="[DESCRIÇÃO]">
-      <figcaption>[LEGENDA — crédito: Nome/Fonte]</figcaption>
-    </figure>
-    -->
+<p>De maneira ampla, sem restringir ao conceito de governo, a <strong class="destaque rosa">política</strong> pode ser entendida como um conjunto de atividades humanas voltadas para a organização da sociedade, prática de poder, controle e garantia de direitos. Assim, práticas relacionadas a esse conjunto podem assumir caráter político, sem estar diretamente ligado ao Estado.
 
-    <p>Paralelamente, a moda, como reflexo da sociedade, acompanha as transformações sociais e também pode ser usada, de forma consciente ou não, para distinguir grupos e classes. No cotidiano, roupas, marcas e acessórios frequentemente influenciam a maneira como uma pessoa é percebida: alguém pode ser associado à pobreza, à classe média ou à riqueza apenas por sua aparência. Essa relação não é recente. Um exemplo são as leis suntuárias, presentes em diferentes sociedades e especialmente difundidas na Idade Média e no Renascimento. Essas leis controlavam o consumo de roupas, alimentos e bens de luxo, chegando a determinar quem podia usar determinados tecidos, cores ou adornos. Dessa forma, a aparência também funcionava como uma maneira de manter visíveis as hierarquias sociais.
 </p>
 
-    <!-- CITAÇÃO DE PERSONAGEM
-    <blockquote class="report-quote">
-      <p>[FALA DO ENTREVISTADO]</p>
-      <cite>[Nome, cargo/contexto]</cite>
-    </blockquote>
-    -->
+<figure class="img-sangrada">
+  <img src="./fotosGilda/PROTESTO.jpeg" alt="[movimento feminista contra os concursos de beleza]">
+  <figcaption>[movimento feminista contra os concursos de beleza — crédito: Pinterest]</figcaption>
+</figure>
 
-    <p>Essa lógica, porém, não se limita às roupas. Em diferentes períodos históricos, a aparência do corpo e a alimentação também estiveram relacionadas à posição social. Em sociedades nas quais a comida era escassa, ter acesso a uma alimentação abundante podia representar riqueza e prestígio, enquanto a falta de alimentos estava associada à pobreza. Com a industrialização e a produção em larga escala, a relação entre alimentação, corpo e classe se tornou mais complexa. Atualmente, determinados padrões de beleza e hábitos alimentares ainda são associados ao status social. Um exemplo desse debate ocorreu quando Maya Massafera <figure class="img-aside">
-      <img src="./fotosGilda/MAYA.jpeg" alt="">
-      <figcaption>[Maya Massafera]</figcaption>
-    </figure>afirmou que pessoas da elite e ligadas à moda seriam “apaixonadas por magreza”,  declaração que gerou repercussão justamente por relacionar um padrão estético à classe social. Assim, até aquilo que se come, a forma como o corpo é cuidado e os padrões estéticos valorizados podem revelar desigualdades sociais.
+<p>Paralelamente, a moda, como reflexo da sociedade, acompanha as transformações sociais e também pode ser usada, de forma consciente ou não, para distinguir grupos e classes. No cotidiano, roupas, marcas e acessórios frequentemente influenciam a maneira como uma pessoa é percebida: alguém pode ser associado à pobreza, à classe média ou à riqueza apenas por sua aparência. Essa relação não é recente. Um exemplo são as <strong class="destaque rosa">leis suntuárias</strong>, presentes em diferentes sociedades e especialmente difundidas na <strong class="destaque verde">Idade Média e no Renascimento</strong>. Essas leis controlavam o consumo de roupas, alimentos e bens de luxo, chegando a determinar quem podia usar determinados tecidos, cores ou adornos. Dessa forma, a aparência também funcionava como uma maneira de manter visíveis as <strong class="destaque rosa">hierarquias sociais</strong>.
+
+</p>
+
+<p>Essa lógica, porém, não se limita às roupas. Em diferentes períodos históricos, a aparência do corpo e a alimentação também estiveram relacionadas à posição social. Em sociedades nas quais a comida era escassa, ter acesso a uma alimentação abundante podia representar riqueza e prestígio, enquanto a falta de alimentos estava associada à pobreza. Com a industrialização e a produção em larga escala, a relação entre alimentação, corpo e classe se tornou mais complexa. Atualmente, determinados padrões de beleza e hábitos alimentares ainda são associados ao status social. Um exemplo desse debate ocorreu quando <strong class="destaque rosa">Maya Massafera</strong><figure class="img-corpo"><img src="./fotosGilda/MAYA.jpeg" alt=""> <figcaption>[Maya Massafera]</figcaption></figure> afirmou que pessoas da elite e ligadas à moda seriam <strong class="destaque rosa">“apaixonadas por magreza”</strong>, declaração que gerou repercussão justamente por relacionar um padrão estético à classe social. Assim, até aquilo que se come, a forma como o corpo é cuidado e os padrões estéticos valorizados podem revelar <strong class="destaque rosa">desigualdades sociais</strong>.
+
+</p>
+
+<p>Em outra perspectiva a moda é um manifesto, uma forma de comunicação para denunciar problemas políticos e sociais. Em <strong class="destaque verde">setembro de 1971</strong>, a estilista brasileira <strong class="destaque rosa">Zuzu Angel</strong> realizou um desfile-protesto em Nova York, usando um vestido longo preto e um cinto com <strong class="destaque verde">100 crucifixos</strong> <figure class="img-corpo"><img src="./fotosGilda/ZUZU.jpeg" alt=""> <figcaption>[Zuzu Angel]</figcaption></figure> para denunciar a violência e o desaparecimento do seu filho, <strong class="destaque rosa">Stuart Angel</strong>, morto pela ditadura militar. Nesse contexto, a roupa é o reflexo do <strong class="destaque rosa">luto, memória e consciência política</strong>. Outro exemplo, é o movimento <strong class="destaque rosa">punk</strong>, uma contracultura que surgiu em meados da década de 1970, utilizou a música, a aparência e o comportamento para questionar normas sociais e estruturas de poder. Jaquetas de couro, calças rasgadas, metais, cabelos e maquiagens chamativas passaram a fazer parte dessa identidade. Assim, a forma de vestir também pode funcionar como <strong class="destaque verde">denúncia, crítica e expressão de opiniões</strong> que muitas vezes são silenciadas. </p>
+
+<p>Em outra análise, os diferentes estilos de roupa, de forma simples, refletem a época e o ambiente que estão inseridos. Por exemplo, durante as guerras, as vestimentas tendem a ser mais simples e funcionais por causa da escassez de matérias, enquanto, em momentos de prosperidade, elas tendem a ficar mais luxuosas. Com base nisso, a moda não está separada da sociedade; pelo contrário, ela acompanha suas transformações e pode revelar as <strong class="destaque rosa">condições econômicas, culturais e políticas</strong> de cada período. A moda é a consequência da sociedade. Por isso, quando determinadas roupas são consideradas inadequadas, vulgares ou aceitáveis, elas também carregam um significado social. 
+
+</p>
+
+<figure class="img-corpo">
+  <img src="./fotosGilda/FRUTA.jpeg" alt="">
+  <figcaption></figcaption>
+</figure>
+
+<p>Além disso, a moda também funciona como uma forma de expressar quem somos e como nos sentimos em diferentes situações. Em casa, por exemplo, é comum escolher roupas confortáveis, como um pijama; já em uma igreja, uma pessoa pode optar por uma vestimenta mais discreta. Em uma entrevista de emprego ou reunião profissional, roupas formais podem transmitir seriedade e profissionalismo. Dessa forma, mesmo sem perceber, adaptamos nossas vestimentas ao ambiente e à mensagem que queremos transmitir. A roupa, portanto, não apenas cobre o corpo, mas também comunica <strong class="destaque rosa">identidade e posição social</strong>. </p>
+
+<p>Em contrapartida, o capitalismo e o consumismo também podem se apropriar da moda para ditar aparências, criar padrões e estimular a necessidade de pertencimento e a <strong class="destaque rosa">FOMO (Fear of missing out)</strong>, isto é, o <strong class="destaque verde">medo de ficar de fora das tendências</strong>. Rótulos como <strong class="destaque rosa">“brega”</strong>, <strong class="destaque rosa">“saturado”</strong> e <strong class="destaque rosa">“cringe”</strong> podem ser usados para definir o que é considerado aceitável ou ultrapassado em determinado momento. Com isso, movimentos únicos que nasceram como formas de resistência, como os <strong class="destaque rosa">Panteras Negras</strong>, o <strong class="destaque rosa">punk</strong> e o <strong class="destaque rosa">movimento hippie</strong>, são transformados em produtos. A mesma moda que permite a expressão individual está sendo transformada em faturamento, muitas vezes perdendo a essência e o significado, sendo considerada por muitos como “fútil”. Por isso, discutir a moda também significa questionar <strong class="destaque verde">quem define o que devemos vestir, consumir e considerar bonito</strong>. </p>
+
+<div class="img-galeria">
+  <figure>
+    <img src="./fotosGilda/LABUBU.jpeg" alt="[exemplificação da fomo]">
+    <figcaption>[Esteriotipo de um pessoa "padrão"]</figcaption>
+  </figure>
+  <figure>
+    <img src="./fotosGilda/PUNK.jpeg" alt="[Estilo PUNK]">
+    <figcaption>[Estilo PUNK]</figcaption>
+  </figure>
+  <figure>
+    <img src="./fotosGilda/HIPPIE.jpeg" alt="[Estilo HIPPIE]">
+    <figcaption>[Estilo HIPPIE]</figcaption>
+  </figure>
+</div>
+
+<p>Portanto, a moda, além de ser um fenômeno social, também é <strong class="destaque rosa">política</strong>, pois transmite mensagens, expressa posicionamentos, organiza grupos e participa das relações de poder presentes na sociedade. Uma roupa pode representar <strong class="destaque verde">identidade, resistência, pertencimento ou até mesmo desigualdade</strong>. No fim, vestir-se parece uma escolha individual, mas também pode carregar significados construídos coletivamente. Afinal, <strong class="destaque rosa">qual discurso você escolhe vestir todos os dias?</strong> 
+
 </p>
 
 
-    <!-- IMAGEM COM TEXTO AO LADO (flutua à direita)
-    <figure class="img-aside">
-      <img src="[URL]" alt="[DESCRIÇÃO]">
-      <figcaption>[LEGENDA]</figcaption>
-    </figure>
-    -->
 
-    <p>Em outra perspectiva   a moda é um manifesto, uma forma de comunicação para denunciar problemas políticos e sociais. Em setembro de 1971,  a estilista brasileira Zuzu Angel  realizou um desfile-protesto em Nova York, usando um vestido longo preto e um cinto com 100 crucifixos para denunciar a violência e o desaparecimento do seu filho,<figure class="img-aside">
-      <img src="./fotosGilda/ZUZU.jpeg" alt="">
-      <figcaption>[Zuzu Angel]</figcaption>
-    </figure> Stuart Angel, morto pela ditadura militar. Nesse contexto, a roupa é o reflexo do luto, memória e consciência política. Outro exemplo, é o movimento punk, uma contracultura que surgiu em meados da década de 1970, utilizou a música, a aparência e o comportamento para questionar normas sociais e estruturas de poder. Jaquetas de couro, calças rasgadas, metais, cabelos e maquiagens chamativas passaram a fazer parte dessa identidade. Assim, a forma de vestir também pode funcionar como denúncia, crítica e expressão de opiniões que muitas vezes são silenciadas. </p>
-
-    <p>Em outra análise, os diferentes estilos de roupa, de forma simples, refletem a época e o ambiente que estão inseridos. Por exemplo, durante as guerras, as vestimentas tendem a ser mais simples e funcionais por causa da escassez de matérias, enquanto, em momentos de prosperidade, elas tendem a ficar mais luxuosas. Com base nisso, a moda não está separada da sociedade; pelo contrário, ela acompanha suas transformações e pode revelar as condições econômicas, culturais e políticas de cada período. A moda é a consequência da sociedade. Por isso, quando determinadas roupas são consideradas inadequadas, vulgares ou aceitáveis, elas também carregam um significado social. 
-</p>
-
-    <!-- DADO / DESTAQUE NUMÉRICO
-    <div class="data-highlight">
-      <span class="num">[00%]</span>
-      <span class="desc">[Texto explicando o que esse número representa.]</span>
-    </div>
-    -->
-
-    <!-- DIVISOR TEMÁTICO (separa capítulos da reportagem)
-    <div class="report-divider">[NOME DO CAPÍTULO]</div>
-    -->
-     <figure class="img-corpo">
-      <img src="./fotosGilda/FRUTA.jpeg" alt="">
-      <figcaption></figcaption>
-    </figure>
-    <p>Além disso, a moda também funciona como uma forma de expressar quem somos e como nos sentimos em diferentes situações. Em casa, por exemplo, é comum escolher roupas confortáveis, como um pijama; já em uma igreja, uma pessoa pode optar por uma vestimenta mais discreta. Em uma entrevista de emprego ou reunião profissional, roupas formais podem transmitir seriedade e profissionalismo. Dessa forma, mesmo sem perceber, adaptamos nossas vestimentas ao ambiente e à mensagem que queremos transmitir. A roupa, portanto, não apenas cobre o corpo, mas também comunica identidade e posição social. </p>
-
-    <!-- CAIXA DE CONTEXTO / APROFUNDAMENTO
-    <aside class="context-box">
-      <h4>[Título da caixa — ex: Saiba mais / Contexto / O que diz a lei]</h4>
-      <p>[Texto de aprofundamento, dado extra ou explicação técnica.]</p>
-    </aside>
-    -->
-
-    <p>Em contrapartida, o capitalismo e o consumismo também podem se apropriar da moda para ditar aparências, criar padrões e estimular a necessidade de pertencimento e a FOMO (Fear of missing out), isto é, o medo de ficar de fora das tendências. Rótulos como “brega”, “saturado” e “cringe” podem ser usados para definir o que é considerado aceitável ou ultrapassado em determinado momento. Com isso, movimentos únicos que nasceram como formas de resistência, como os Panteras Negras, o punk e o movimento hippie, são transformados em produtos. A mesma moda que permite a expressão individual está sendo transformada em faturamento, muitas vezes perdendo a essência e o significado, sendo considerada por muitos como “fútil”. Por isso, discutir a moda também significa questionar quem define, o que devemos vestir, consumir e considerar bonito. </p>
-
-    <!-- GALERIA DE IMAGENS (3 colunas)
-    <div class="img-galeria">
-      <figure><img src="./fotosGilda/ReportagemHero.png" alt="[DESC]"><figcaption>[legenda 1]</figcaption></figure>
-      <figure><img src="./fotosGilda/ReportagemHero.png" alt="[DESC]"><figcaption>[legenda 2]</figcaption></figure>
-      <figure><img src="./fotosGilda/ReportagemHero.png" alt="[DESC]"><figcaption>[legenda 3]</figcaption></figure>
-    </div>
-    -->
-    <div class="img-galeria">
-      <figure><img src="./fotosGilda/LABUBU.jpeg" alt="[exemplificação da fomo]"><figcaption>[Esteriotipo de um pessoa "padrão"]</figcaption></figure>
-      <figure><img src="./fotosGilda/PUNK.jpeg" alt="[Estilo PUNK]"><figcaption>[Estilo PUNK]</figcaption></figure>
-      <figure><img src="./fotosGilda/HIPPIE.jpeg" alt="[Estilo HIPPIE]"><figcaption>[Estilo HIPPIE]</figcaption></figure>
-    </div>
-    <p>Portanto, a moda, além de ser um fenômeno social, também é política, pois transmite mensagens, expressa posicionamentos, organiza grupos e participa das relações de poder presentes na sociedade. Uma roupa pode representar identidade, resistência, pertencimento ou até mesmo desigualdade. No fim, vestir-se parece uma escolha individual, mas também pode carregar significados construídos coletivamente. Afinal, qual discurso você escolhe vestir todos os dias? 
-</p>
 
   </div><!-- .report-text -->
 

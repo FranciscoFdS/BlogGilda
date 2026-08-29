@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>POP.
+<title>POP. — Notícia: Julho é marcado por grandes lançamentos no cinema e na música</title>
 </title>
 <link rel="icon" href="./fotosGilda/Pop.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,12 +25,14 @@
   *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
   body { font-family:'Inter',sans-serif; background:var(--black); color:var(--white); overflow-x:hidden; 
+  zoom: 1.25;
 }
   p{text-align: justify;}
   h1,h2,h3,h4 { font-family:'Unbounded',sans-serif; }
 
   /* ── NAV ── */
   nav {
+    zoom: 0.8;
     position:fixed; top:0; left:0; width:100%; height:var(--nav-h);
     display:flex; align-items:center; justify-content:space-between;
     padding:0 6vw; background:rgba(7,7,7,.92);
@@ -45,6 +47,7 @@
     position:relative; padding:8px 2px; transition:color .25s;
   }
   .nav-links a::after {
+    
     content:''; position:absolute; left:0; bottom:2px;
     height:3px; width:0; background:var(--pink); transition:width .3s ease; border-radius:2px;
   }
@@ -58,6 +61,7 @@
 
   /* ── BARRA DE PROGRESSO ── */
   .reading-progress {
+    zoom: 0.8;
     position:fixed; top:var(--nav-h); left:0;
     width:0%; height:3px; background:var(--pink); z-index:999; transition:width .1s linear;
   }
@@ -308,8 +312,21 @@
   }
   .byline-info p { font-size: .78rem; color: var(--gray); line-height: 1.5; }
 
+
+
+.hl-pink {
+  background: rgba(255,43,214,.18);
+  color: var(--pink);
+  border-bottom: 2px solid var(--pink);
+}
+
+
+
+
   /* ── RESPONSIVO ── */
   @media(max-width:768px) {
+    body{zoom: 1}
+    nav{zoom: 1}
     .nav-links {
       position:fixed; top:var(--nav-h); right:-100%; width:70%;
       height:calc(100vh - var(--nav-h)); background:var(--black);
@@ -334,9 +351,9 @@
   <ul class="nav-links" id="navLinks">
     <li><a href="index.html">Home</a></li>
     <li><a href="index.html#sobre">About us</a></li>
-    <li><a href="noticias.html" class="active">Notícias</a></li>
-    <li><a href="reportagem.html">Reportagem</a></li>
-    <li><a href="pagina-nova.html">Livre</a></li>
+    <li><a href="Noticia.html" class="active">Notícias</a></li>
+    <li><a href="Reportagem.html">Reportagem</a></li>
+    <li><a href="index.html#livre">Livre</a></li>
   </ul>
   <button class="burger" id="burger" aria-label="menu">
     <span></span><span></span><span></span>
@@ -376,7 +393,7 @@
 ═══════════════════════════════ -->
 <div class="news-cover">
   <figure>
-    <img src="./fotosGilda/Notica-capa.jpeg" alt="">
+    <img src="./fotosGilda/Notica-capa.png" alt="">
     <figcaption>Tudo e muito mais sobre Julho — créditos da foto: Francisco Antunes dos Santos Junior</figcaption>
   </figure>
 </div>
@@ -384,53 +401,22 @@
 <!-- ═══════════════════════════════
      CORPO DA NOTÍCIA
 ═══════════════════════════════ -->
+
 <div class="news-body">
   <div class="news-text">
 
-    <p>No cinema, um dos filmes mais aguardados do ano, A Odisseia, dirigido por Christopher Nolan, estreou no Brasil no dia 16 de julho e já ultrapassou a marca de US$ 1 bilhão em bilheteria mundial. A obra é uma adaptação do poema épico de Homero e narra a jornada de Odisseu de volta para casa após a Guerra de Troia.</p>
+    <p>No cinema, um dos filmes mais aguardados do ano, <strong class="hl hl-pink">A Odisseia</strong>, dirigido por <strong class="hl hl-pink">Christopher Nolan</strong>, estreou no Brasil no dia <strong class="hl hl-pink">16 de julho</strong> e já ultrapassou a marca de <strong class="hl hl-pink">US$ 1 bilhão</strong> em bilheteria mundial. A obra é uma adaptação do poema épico de <strong class="hl hl-pink">Homero</strong> e narra a jornada de Odisseu de volta para casa após a <strong class="hl hl-pink">Guerra de Troia</strong>.</p>
 
-    <p>Outro destaque esperado pelos fãs foi o retorno de um dos heróis mais populares da atualidade em Homem-Aranha: Um Novo Dia. A trama se passa após o feitiço do Doutor Estranho fazer com que o mundo se esqueça da identidade de Peter Parker, colocando o herói em um dos capítulos mais desafiadores da franquia.
-</p>
+    <p>Outro destaque esperado pelos fãs foi o retorno de um dos heróis mais populares da atualidade em <strong class="hl hl-pink">Homem-Aranha: Um Novo Dia</strong>. A trama se passa após o feitiço do <strong class="hl hl-pink">Doutor Estranho</strong> fazer com que o mundo se esqueça da identidade de Peter Parker, colocando o herói em um dos capítulos mais desafiadores da franquia.</p>
 
-    <!-- INTERTÍTULO — divide seções da notícia
-    <h2 class="news-subhead">[Subtítulo interno]</h2>
-    -->
+    <p>Na música, o mês foi marcado pelo lançamento de álbuns aguardados e singles solo. Após <strong class="hl hl-pink">dois anos sem novidades</strong>, a cantora <strong class="hl hl-pink">Beyoncé</strong> surpreendeu os fãs ao lançar a faixa <strong class="hl hl-pink">MORNING DEW (DONK)</strong> no dia <strong class="hl hl-pink">4</strong>. A música, originalmente descartada do álbum autointitulado da artista, havia vazado anos atrás e agora chega oficialmente às plataformas. Segundo comunicado publicado pela PR Newswire, a faixa <strong class="hl hl-pink">"inicia uma contagem regressiva de 60 dias para o lançamento de B'DAY"</strong>, seu segundo álbum, lançado há duas décadas, em <strong class="hl hl-pink">4 de setembro de 2006</strong>.</p>
 
-    <p>Na música, o mês foi marcado pelo lançamento de álbuns aguardados e singles solo. Após dois anos sem novidades, a cantora Beyoncé surpreendeu os fãs ao lançar a faixa MORNING DEW (DONK) no dia 4. A música, originalmente descartada do álbum autointitulado da artista, havia vazado anos atrás e agora chega oficialmente às plataformas. Segundo comunicado publicado pela PR Newswire, a faixa "inicia uma contagem regressiva de 60 dias para o lançamento de B'DAY, seu segundo álbum, lançado há duas décadas, em 4 de setembro de 2006".
-</p>
+    <p>Outras artistas também retornaram ao topo das paradas, como <strong class="hl hl-pink">Ariana Grande</strong>, com o álbum <strong class="hl hl-pink">Petal</strong>. Em entrevista à Apple Music, a cantora destacou a mudança de tom no projeto: <strong class="hl hl-pink">"Escrevi a partir de um lugar em que não costumo entrar: uma raiva sem filtro — algo que acho que todo mundo sente às vezes".</strong></p>
 
-    <!-- CITAÇÃO DE FONTE
-    <blockquote class="news-quote">
-      <p>"[Fala da fonte entrevistada]"</p>
-      <cite>[Nome, cargo / contexto]</cite>
-    </blockquote>
-    -->
-
-    <p>Outras artistas também retornaram ao topo das paradas, como Ariana Grande, com o álbum Petal. Em entrevista à Apple Music, a cantora destacou a mudança de tom no projeto: "Escrevi a partir de um lugar em que não costumo entrar: uma raiva sem filtro — algo que acho que todo mundo sente às vezes".
-</p>
-
-    <!-- IMAGEM DENTRO DO CORPO
-    <figure class="news-img">
-      <img src="[URL]" alt="[DESCRIÇÃO]">
-      <figcaption>[Legenda — crédito: Fonte]</figcaption>
-    </figure>
-    -->
-
-    <p>Olivia Rodrigo também apresentou uma nova fase com o álbum You Seem Pretty Sad for a Girl So in Love. A artista surpreendeu o público ao substituir o tradicional roxo de sua identidade visual pelo rosa. Em entrevista à Audacy Check, a cantora explicou a proposta da obra: "Foi uma forma de me desafiar a fazer uma canção de amor e também falar sobre sentimentos mais negativos que acompanham os relacionamentos, como saudade, desejo e ciúme".
-</p>
-
-    <!-- DADO NUMÉRICO EM DESTAQUE
-    <div class="news-fact">
-      <span class="fact-num">[00%]</span>
-      <span class="fact-desc">[Texto explicando o que esse número representa.]</span>
-    </div>
-    -->
-
-    <!-- DIVISOR DE SEÇÃO
-    <div class="news-divider">✦</div>
-    -->
+    <p><strong class="hl hl-pink">Olivia Rodrigo</strong> também apresentou uma nova fase com o álbum <strong class="hl hl-pink">You Seem Pretty Sad for a Girl So in Love</strong>. A artista surpreendeu o público ao substituir o tradicional roxo de sua identidade visual pelo <strong class="hl hl-pink">rosa</strong>. Em entrevista à Audacy Check, a cantora explicou a proposta da obra: <strong class="hl hl-pink">"Foi uma forma de me desafiar a fazer uma canção de amor e também falar sobre sentimentos mais negativos que acompanham os relacionamentos, como saudade, desejo e ciúme".</strong></p>
 
   </div>
+
 
   <!-- ASSINATURA DO AUTOR -->
   <div class="news-byline">
