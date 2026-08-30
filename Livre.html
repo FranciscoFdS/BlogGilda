@@ -806,6 +806,108 @@
       z-index: 900;
       transition: transform .2s, box-shadow .2s;
     }
+    /* HTML: <div class="loader"></div> */
+/* ========================================
+   LOADING DOS POSTS
+======================================== */
+
+#loading {
+    width: 100%;
+    min-height: 300px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    text-align: center;
+
+    color: white;
+}
+
+
+/* Loader */
+
+.spinner {
+    width: 70px;
+    height: 70px;
+
+    border-radius: 50%;
+
+    border: 7px solid transparent;
+
+    background:
+        linear-gradient(#000, #000) padding-box,
+        linear-gradient(
+            45deg,
+            #00ff88,
+            #ff1493,
+            #ffffff,
+            #000000,
+            #00ff88
+        ) border-box;
+
+    background-size: 300% 300%;
+
+    animation:
+        girar 1s linear infinite,
+        cores 3s ease infinite;
+
+    box-shadow:
+        0 0 15px rgba(0, 255, 136, 0.4),
+        0 0 25px rgba(255, 20, 147, 0.25);
+}
+
+
+/* Texto */
+
+#loading p {
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 15px;
+
+    letter-spacing: 0.5px;
+
+    text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Giro */
+
+@keyframes girar {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* Movimento das cores */
+
+@keyframes cores {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
   </style>
 </head>
 
@@ -952,6 +1054,15 @@ falando com a rota /posts-gilda
 
     // --- busca os posts da Gilda no backend (/posts-gilda) e renderiza ---
     async function carregarPosts() {
+          postArea.innerHTML = 
+          `
+        <div id="loading">
+            <div class="spinner"></div>
+            <p>Carregando...</p>
+        </div>
+    `;
+
+      
       try {
         const res = await fetch(`${API_URL}/posts-gilda`);
         const posts = await res.json();
@@ -967,6 +1078,10 @@ falando com a rota /posts-gilda
       } catch (erro) {
         postArea.innerHTML = `
       <div class="empty-state">
+                <div id="loading">
+            <div class="spinner"></div>
+            <p> </p>
+        </div>
         <span>⚠</span>
         <p>Erro ao carregar os posts.<br>${escapeHtml(String(erro))}</p>
       </div>`;
