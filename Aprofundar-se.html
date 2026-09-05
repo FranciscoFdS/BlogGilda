@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>POP. — Aprofundar-se</title>
+
+  <link rel="icon" href="./fotosGilda/Pop.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    :root {
+      --black: #070707;
+      --white: #f7f7f2;
+      --pink: #ff2bd6;
+      --green: #39ff14;
+      --gray: #999;
+      --nav-h: 78px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Unbounded', sans-serif;
+    }
+
+
+    /* =========================
+       NAV
+    ========================= */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-h);
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 0 6vw;
+
+      background: rgba(7, 7, 7, .94);
+      backdrop-filter: blur(12px);
+
+      border-bottom: 1px solid rgba(255,255,255,.08);
+
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--pink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--white);
+
+      font-size: .75rem;
+      font-weight: 700;
+
+      letter-spacing: .12em;
+      text-transform: uppercase;
+
+      position: relative;
+      padding: 8px 2px;
+
+      transition: color .25s;
+    }
+
+    .nav-links a::after {
+      content: '';
+
+      position: absolute;
+
+      left: 0;
+      bottom: 2px;
+
+      width: 0;
+      height: 3px;
+
+      background: var(--pink);
+
+      border-radius: 2px;
+
+      transition: width .3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--pink);
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+
+    /* =========================
+       BURGER
+    ========================= */
+
+    .burger {
+      display: none;
+
+      flex-direction: column;
+      gap: 5px;
+
+      background: none;
+      border: none;
+
+      cursor: pointer;
+    }
+
+    .burger span {
+      width: 26px;
+      height: 3px;
+
+      background: var(--white);
+
+      border-radius: 2px;
+    }
+
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .hero {
+      padding: calc(var(--nav-h) + 70px) 7vw 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+
+      font-size: .68rem;
+      font-weight: 800;
+
+      letter-spacing: .2em;
+      text-transform: uppercase;
+
+      color: var(--green);
+
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.05;
+
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--pink);
+    }
+
+    .hero p {
+      max-width: 700px;
+
+      color: #aaa;
+
+      font-size: .95rem;
+      line-height: 1.7;
+    }
+
+
+    /* =========================
+       FEED
+    ========================= */
+
+    #feed {
+      width: min(1100px, 90vw);
+
+      margin: 20px auto 100px;
+
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 24px;
+    }
+
+
+    /* =========================
+       CARD
+    ========================= */
+
+    .post {
+      background: var(--white);
+      color: var(--black);
+
+      border: 3px solid var(--black);
+      border-radius: 22px;
+
+      overflow: hidden;
+
+      box-shadow: 7px 7px 0 var(--pink);
+
+      cursor: pointer;
+
+      transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+
+      animation: aparecer .45s ease;
+    }
+
+    .post:nth-child(even) {
+      box-shadow: 7px 7px 0 var(--green);
+    }
+
+    .post:hover {
+      transform: translateY(-5px);
+
+      box-shadow:
+        10px 12px 0 var(--pink);
+    }
+
+    .post:nth-child(even):hover {
+      box-shadow:
+        10px 12px 0 var(--green);
+    }
+
+
+    /* =========================
+       THUMBNAIL
+    ========================= */
+
+    .thumbnail {
+      position: relative;
+
+      width: 100%;
+      aspect-ratio: 16 / 9;
+
+      background: #161616;
+
+      overflow: hidden;
+    }
+
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+      transition: transform .4s ease;
+    }
+
+    .post:hover .thumbnail img {
+      transform: scale(1.04);
+    }
+
+    .play {
+      position: absolute;
+
+      left: 50%;
+      top: 50%;
+
+      transform: translate(-50%, -50%);
+
+      width: 58px;
+      height: 58px;
+
+      border-radius: 50%;
+
+      background: rgba(0,0,0,.82);
+
+      border: 3px solid var(--white);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 1.35rem;
+
+      color: white;
+
+      pointer-events: none;
+    }
+
+    .platform {
+      position: absolute;
+
+      left: 12px;
+      top: 12px;
+
+      padding: 6px 10px;
+
+      background: var(--black);
+      color: var(--green);
+
+      border-radius: 999px;
+
+      font-size: .6rem;
+      font-weight: 800;
+
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+
+    /* =========================
+       CARD BODY
+    ========================= */
+
+    .post-content {
+      padding: 20px 20px 18px;
+    }
+
+    .tema {
+      color: var(--pink);
+
+      font-size: .62rem;
+      font-weight: 800;
+
+      letter-spacing: .15em;
+      text-transform: uppercase;
+
+      margin-bottom: 8px;
+    }
+
+    .post-title {
+      font-family: 'Unbounded', sans-serif;
+
+      font-size: 1rem;
+      font-weight: 800;
+
+      line-height: 1.3;
+
+      margin-bottom: 10px;
+    }
+
+    .post-description {
+      color: #444;
+
+      font-size: .82rem;
+      line-height: 1.6;
+
+      margin-bottom: 16px;
+    }
+
+    .post-footer {
+      display: flex;
+
+      justify-content: space-between;
+      align-items: center;
+
+      gap: 10px;
+
+      padding-top: 12px;
+
+      border-top: 1px solid #ddd;
+    }
+
+    .date {
+      font-size: .62rem;
+      color: #999;
+
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .open-link {
+      font-size: .65rem;
+      font-weight: 800;
+
+      color: var(--black);
+
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .delete {
+      border: none;
+      background: none;
+
+      color: #c00;
+
+      font-size: .65rem;
+      font-weight: 800;
+
+      cursor: pointer;
+    }
+
+
+    /* =========================
+       BOTÃO PUBLICAR
+    ========================= */
+
+    #publish {
+      position: fixed;
+
+      right: 30px;
+      bottom: 30px;
+
+      width: 62px;
+      height: 62px;
+
+      border-radius: 50%;
+
+      border: 3px solid var(--black);
+
+      background: var(--pink);
+
+      box-shadow: 5px 5px 0 var(--white);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 1.8rem;
+
+      cursor: pointer;
+
+      z-index: 900;
+
+      transition: .2s;
+    }
+
+    #publish:hover {
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+
+    /* =========================
+       MODAL
+    ========================= */
+
+    .modal {
+      position: fixed;
+
+      inset: 0;
+
+      background: rgba(0,0,0,.82);
+
+      backdrop-filter: blur(10px);
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      z-index: 2000;
+
+      opacity: 0;
+      pointer-events: none;
+
+      transition: opacity .25s;
+    }
+
+    .modal.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .box {
+      width: min(520px, 92vw);
+
+      max-height: 90vh;
+
+      overflow-y: auto;
+
+      background: var(--white);
+
+      color: var(--black);
+
+      border: 3px solid var(--black);
+
+      border-radius: 24px;
+
+      box-shadow: 8px 8px 0 var(--pink);
+
+      padding: 30px;
+
+      transform: translateY(20px);
+
+      transition: .3s;
+    }
+
+    .modal.open .box {
+      transform: translateY(0);
+    }
+
+    .box h2 {
+      font-size: 1.2rem;
+
+      margin-bottom: 20px;
+    }
+
+    .box label {
+      display: block;
+
+      font-size: .65rem;
+      font-weight: 800;
+
+      letter-spacing: .12em;
+
+      text-transform: uppercase;
+
+      margin: 14px 0 6px;
+    }
+
+    .box input,
+    .box textarea,
+    .box select {
+      width: 100%;
+
+      border: 2px solid var(--black);
+
+      border-radius: 10px;
+
+      padding: 11px 13px;
+
+      background: #eee;
+
+      font-family: 'Inter', sans-serif;
+
+      outline: none;
+    }
+
+    .box textarea {
+      min-height: 90px;
+
+      resize: vertical;
+    }
+
+    .box input:focus,
+    .box textarea:focus,
+    .box select:focus {
+      border-color: var(--pink);
+    }
+
+    .buttons {
+      display: flex;
+
+      gap: 12px;
+
+      margin-top: 20px;
+    }
+
+    .buttons button {
+      flex: 1;
+
+      padding: 12px;
+
+      border-radius: 999px;
+
+      border: 2px solid var(--black);
+
+      font-family: 'Unbounded', sans-serif;
+
+      font-size: .68rem;
+
+      font-weight: 800;
+
+      cursor: pointer;
+    }
+
+    #cancel {
+      background: var(--white);
+    }
+
+    #send {
+      background: var(--black);
+      color: var(--green);
+    }
+
+
+    /* =========================
+       LOADING
+    ========================= */
+
+    .loading {
+      grid-column: 1 / -1;
+
+      text-align: center;
+
+      padding: 100px 20px;
+
+      color: #888;
+    }
+
+    .spinner {
+      width: 55px;
+      height: 55px;
+
+      border: 5px solid #333;
+
+      border-top-color: var(--pink);
+      border-right-color: var(--green);
+
+      border-radius: 50%;
+
+      animation: girar 1s linear infinite;
+
+      margin: auto auto 18px;
+    }
+
+
+    /* =========================
+       VAZIO
+    ========================= */
+
+    .empty {
+      grid-column: 1 / -1;
+
+      text-align: center;
+
+      padding: 100px 20px;
+
+      color: #777;
+    }
+
+    .empty strong {
+      display: block;
+
+      font-family: 'Unbounded', sans-serif;
+
+      color: var(--white);
+
+      font-size: 1rem;
+
+      margin-bottom: 10px;
+    }
+
+
+    /* =========================
+       ANIMAÇÕES
+    ========================= */
+
+    @keyframes girar {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+
+    /* =========================
+       RESPONSIVO
+    ========================= */
+
+    @media(max-width: 800px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .burger {
+        display: flex;
+      }
+
+      #feed {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: calc(var(--nav-h) + 45px);
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <nav>
+
+    <a href="index.html" class="logo">
+      POP<span>.</span>
+    </a>
+
+    <ul class="nav-links">
+
+      <li>
+        <a href="index.html">
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a href="index.html#sobre">
+          About us
+        </a>
+      </li>
+
+      <li>
+        <a href="index.html#artigo">
+          Artigo
+        </a>
+      </li>
+
+      <li>
+        <a href="index.html#entrevista">
+          Entrevista
+        </a>
+      </li>
+
+      <li>
+        <a href="Aprofundar-se.html" class="active">
+          Aprofundar-se
+        </a>
+      </li>
+
+    </ul>
+
+    <button class="burger" id="burger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </nav>
+
+
+  <!-- =========================
+       HEADER
+  ========================= -->
+
+  <header class="hero">
+
+    <span class="eyebrow">
+      06 — conteúdo
+    </span>
+
+    <h1>
+      Aprofundar<span>-se.</span>
+    </h1>
+
+    <p>
+      Vídeos, referências e conteúdos para continuar a conversa.
+      Compartilhe algo interessante e deixe outras pessoas descobrirem também.
+    </p>
+
+  </header>
+
+
+  <!-- =========================
+       FEED
+  ========================= -->
+
+  <main id="feed">
+
+    <div class="loading">
+
+      <div class="spinner"></div>
+
+      Carregando conteúdos...
+
+    </div>
+
+  </main>
+
+
+  <!-- =========================
+       BOTÃO
+  ========================= -->
+
+  <button id="publish" title="Publicar">
+    +
+  </button>
+
+
+  <!-- =========================
+       MODAL
+  ========================= -->
+
+  <div class="modal" id="modal">
+
+    <div class="box">
+
+      <h2>
+        Compartilhe algo ✦
+      </h2>
+
+
+      <label>
+        Tipo
+      </label>
+
+      <select id="tipo">
+
+        <option value="youtube">
+          ▶ YouTube
+        </option>
+
+        <option value="tiktok">
+          ♪ TikTok
+        </option>
+
+        <option value="instagram">
+          ◎ Instagram
+        </option>
+
+        <option value="outro">
+          🔗 Outro link
+        </option>
+
+      </select>
+
+
+      <label>
+        Título
+      </label>
+
+      <input
+        id="titulo"
+        type="text"
+        placeholder="Nome do conteúdo"
+        maxlength="255"
+      >
+
+
+      <label>
+        Descrição
+      </label>
+
+      <textarea
+        id="descricao"
+        placeholder="Conte um pouco sobre esse conteúdo..."
+      ></textarea>
+
+
+      <label>
+        Tema
+      </label>
+
+      <input
+        id="tema"
+        type="text"
+        placeholder="Ex.: Música, Cinema, Moda..."
+        maxlength="100"
+      >
+
+
+      <label>
+        Link
+      </label>
+
+      <input
+        id="url"
+        type="url"
+        placeholder="Cole o link aqui..."
+      >
+
+
+      <div class="buttons">
+
+        <button id="cancel">
+          Cancelar
+        </button>
+
+        <button id="send">
+          Publicar
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+<script>
+
+  const API_URL = 'https://bloggilda.onrender.com';
+
+  const feed = document.getElementById('feed');
+
+  const modal = document.getElementById('modal');
+
+  const publish = document.getElementById('publish');
+
+  const cancel = document.getElementById('cancel');
+
+  const send = document.getElementById('send');
+
+
+  /* =========================
+     ADMIN
+  ========================= */
+
+  function isAdmin() {
+
+    return localStorage.getItem('gildaAdmin') === 'true';
+
+  }
+
+
+  /* =========================
+     ESCAPE HTML
+  ========================= */
+
+  function escapeHtml(text) {
+
+    return String(text || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+
+  }
+
+
+  /* =========================
+     MODAL
+  ========================= */
+
+  publish.addEventListener('click', () => {
+
+    modal.classList.add('open');
+
+  });
+
+
+  cancel.addEventListener('click', fecharModal);
+
+
+  modal.addEventListener('click', e => {
+
+    if (e.target === modal) {
+      fecharModal();
+    }
+
+  });
+
+
+  function fecharModal() {
+
+    modal.classList.remove('open');
+
+  }
+
+
+  /* =========================
+     THUMBNAIL YOUTUBE
+  ========================= */
+
+  function youtubeThumbnail(url) {
+
+    try {
+
+      const u = new URL(url);
+
+      let id = '';
+
+      if (u.hostname.includes('youtu.be')) {
+
+        id = u.pathname.slice(1);
+
+      }
+
+      if (u.hostname.includes('youtube.com')) {
+
+        id = u.searchParams.get('v');
+
+      }
+
+      if (!id && u.pathname.includes('/shorts/')) {
+
+        id = u.pathname.split('/shorts/')[1].split('/')[0];
+
+      }
+
+      if (id) {
+
+        return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+
+      }
+
+    } catch {}
+
+    return '';
+
+  }
+
+
+  /* =========================
+     CARREGAR POSTS
+  ========================= */
+
+  async function carregarPosts() {
+
+    feed.innerHTML = `
+
+      <div class="loading">
+
+        <div class="spinner"></div>
+
+        Carregando conteúdos...
+
+      </div>
+
+    `;
+
+
+    try {
+
+      const resposta = await fetch(
+        `${API_URL}/rede-social`
+      );
+
+      if (!resposta.ok) {
+
+        throw new Error('Erro HTTP ' + resposta.status);
+
+      }
+
+      const posts = await resposta.json();
+
+
+      if (!posts.length) {
+
+        feed.innerHTML = `
+
+          <div class="empty">
+
+            <strong>
+              Ainda não tem nada aqui.
+            </strong>
+
+            Seja a primeira pessoa a compartilhar alguma coisa ✦
+
+          </div>
+
+        `;
+
+        return;
+
+      }
+
+
+      feed.innerHTML = '';
+
+      posts.forEach(criarPost);
+
+    } catch (erro) {
+
+      console.error(erro);
+
+      feed.innerHTML = `
+
+        <div class="empty">
+
+          <strong>
+            Não foi possível carregar os conteúdos.
+          </strong>
+
+          Tente novamente daqui a pouco.
+
+        </div>
+
+      `;
+
+    }
+
+  }
+
+
+  /* =========================
+     CRIAR CARD
+  ========================= */
+
+  function criarPost(post) {
+
+    const card = document.createElement('article');
+
+    card.className = 'post';
+
+
+    let thumbnail = post.thumbnail || '';
+
+    if (!thumbnail && post.tipo === 'youtube') {
+
+      thumbnail = youtubeThumbnail(post.url);
+
+    }
+
+
+    const plataforma = escapeHtml(
+      post.tipo || 'outro'
+    );
+
+
+    const tema = escapeHtml(
+      post.tema || 'conteúdo'
+    );
+
+
+    const titulo = escapeHtml(
+      post.titulo
+    );
+
+
+    const descricao = escapeHtml(
+      post.descricao
+    );
+
+
+    const data = formatarData(
+      post.criado_em
+    );
+
+
+    card.innerHTML = `
+
+      <div class="thumbnail">
+
+        ${
+          thumbnail
+
+          ?
+
+          `<img
+             src="${escapeHtml(thumbnail)}"
+             alt="${titulo}"
+             loading="lazy"
+           >`
+
+          :
+
+          `<div style="
+              width:100%;
+              height:100%;
+              display:flex;
+              align-items:center;
+              justify-content:center;
+              font-size:3rem;
+              background:#111;
+            ">
+            🔗
+          </div>`
+        }
+
+
+        <span class="platform">
+          ${plataforma}
+        </span>
+
+
+        <span class="play">
+          ▶
+        </span>
+
+      </div>
+
+
+      <div class="post-content">
+
+        <div class="tema">
+          ${tema}
+        </div>
+
+
+        <div class="post-title">
+          ${titulo}
+        </div>
+
+
+        ${
+          descricao
+
+          ?
+
+          `<div class="post-description">
+             ${descricao}
+           </div>`
+
+          :
+
+          ''
+        }
+
+
+        <div class="post-footer">
+
+          <span class="date">
+            ${data}
+          </span>
+
+
+          <span class="open-link">
+            Abrir ↗
+          </span>
+
+
+          ${
+            isAdmin()
+
+            ?
+
+            `<button
+                class="delete"
+                data-id="${post.id}"
+              >
+              🗑 Excluir
+             </button>`
+
+            :
+
+            ''
+          }
+
+        </div>
+
+      </div>
+
+    `;
+
+
+    /* Clique abre o conteúdo */
+
+    card.addEventListener('click', e => {
+
+      if (
+        e.target.closest('.delete')
+      ) {
+        return;
+      }
+
+      window.open(
+        post.url,
+        '_blank',
+        'noopener,noreferrer'
+      );
+
+    });
+
+
+    /* Exclusão */
+
+    const deleteButton =
+      card.querySelector('.delete');
+
+
+    if (deleteButton) {
+
+      deleteButton.addEventListener(
+        'click',
+        async e => {
+
+          e.stopPropagation();
+
+          const confirmar =
+            confirm(
+              'Deseja excluir este conteúdo?'
+            );
+
+          if (!confirmar) return;
+
+
+          try {
+
+            const resposta =
+              await fetch(
+                `${API_URL}/rede-social/${post.id}`,
+                {
+                  method: 'DELETE',
+                  credentials: 'include'
+                }
+              );
+
+
+            if (resposta.status === 401 ||
+                resposta.status === 403) {
+
+              alert(
+                'Você não tem permissão para excluir este conteúdo.'
+              );
+
+              return;
+
+            }
+
+
+            if (!resposta.ok) {
+
+              throw new Error(
+                'Erro ao excluir'
+              );
+
+            }
+
+
+            carregarPosts();
+
+          } catch (erro) {
+
+            console.error(erro);
+
+            alert(
+              'Não foi possível excluir.'
+            );
+
+          }
+
+        }
+      );
+
+    }
+
+
+    feed.appendChild(card);
+
+  }
+
+
+  /* =========================
+     DATA
+  ========================= */
+
+  function formatarData(valor) {
+
+    if (!valor) return '';
+
+    const data = new Date(valor);
+
+    if (isNaN(data)) return valor;
+
+    return data.toLocaleString(
+      'pt-BR',
+      {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+
+        hour: '2-digit',
+        minute: '2-digit'
+      }
+    );
+
+  }
+
+
+  /* =========================
+     PUBLICAR
+  ========================= */
+
+  send.addEventListener(
+    'click',
+    async () => {
+
+      const tipo =
+        document.getElementById('tipo').value;
+
+      const titulo =
+        document.getElementById('titulo').value.trim();
+
+      const descricao =
+        document.getElementById('descricao').value.trim();
+
+      const tema =
+        document.getElementById('tema').value.trim();
+
+      const url =
+        document.getElementById('url').value.trim();
+
+
+      if (!titulo) {
+
+        alert('Digite um título.');
+
+        return;
+
+      }
+
+
+      if (!url) {
+
+        alert('Cole o link do conteúdo.');
+
+        return;
+
+      }
+
+
+      try {
+
+        new URL(url);
+
+      } catch {
+
+        alert('Digite uma URL válida.');
+
+        return;
+
+      }
+
+
+      send.disabled = true;
+
+      send.textContent = 'Publicando...';
+
+
+      try {
+
+        const resposta =
+          await fetch(
+            `${API_URL}/rede-social`,
+            {
+              method: 'POST',
+
+              headers: {
+                'Content-Type':
+                  'application/json'
+              },
+
+              body: JSON.stringify({
+
+                tipo,
+                titulo,
+                descricao,
+                tema,
+                url
+
+              })
+
+            }
+          );
+
+
+        const dados =
+          await resposta.json();
+
+
+        if (!resposta.ok) {
+
+          throw new Error(
+            dados.erro ||
+            'Erro ao publicar'
+          );
+
+        }
+
+
+        document.getElementById('titulo').value = '';
+
+        document.getElementById('descricao').value = '';
+
+        document.getElementById('tema').value = '';
+
+        document.getElementById('url').value = '';
+
+
+        fecharModal();
+
+        carregarPosts();
+
+
+      } catch (erro) {
+
+        console.error(erro);
+
+        alert(
+          erro.message ||
+          'Erro ao publicar.'
+        );
+
+      } finally {
+
+        send.disabled = false;
+
+        send.textContent = 'Publicar';
+
+      }
+
+    }
+  );
+
+
+  /* =========================
+     MENU MOBILE
+  ========================= */
+
+  const burger =
+    document.getElementById('burger');
+
+  const nav =
+    document.querySelector('.nav-links');
+
+
+  burger.addEventListener(
+    'click',
+    () => {
+
+      nav.style.display =
+        nav.style.display === 'flex'
+          ? 'none'
+          : 'flex';
+
+      if (nav.style.display === 'flex') {
+
+        nav.style.position = 'fixed';
+
+        nav.style.top = '78px';
+
+        nav.style.right = '0';
+
+        nav.style.width = '70%';
+
+        nav.style.height =
+          'calc(100vh - 78px)';
+
+        nav.style.background =
+          '#070707';
+
+        nav.style.flexDirection =
+          'column';
+
+        nav.style.padding =
+          '30px';
+
+      }
+
+    }
+  );
+
+
+  /* =========================
+     INICIAR
+  ========================= */
+
+  carregarPosts();
+
+</script>
+
+</body>
+</html>
