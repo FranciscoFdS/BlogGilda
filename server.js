@@ -100,8 +100,8 @@ import crypto from "crypto";
 // LOGIN DO ADMIN
 // =====================================================
 
-const ADMIN_USER = "admin";
-const ADMIN_PASSWORD = "COLOQUE_SUA_SENHA_AQUI";
+const ADMIN_USER = "POP";
+const ADMIN_PASSWORD = "FranciscoThePrincipal";
 
 const sessoesAdmin = new Map();
 
