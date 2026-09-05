@@ -7,7 +7,9 @@ export const PORT = process.env.PORT || 3001;
 
 app.use(cors({
     origin: [
-        'https://franciscofds.github.io'
+        'https://franciscofds.github.io',
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
     ],
     credentials: true
 }));
@@ -94,448 +96,348 @@ app.listen(PORT, () => {
 
 import crypto from "crypto";
 
+// =====================================================
+// LOGIN DO ADMIN
+// =====================================================
 
-// -----------------------------------------------------
-// SESSÕES DE ADMIN
-// -----------------------------------------------------
+const ADMIN_USER = "admin";
+const ADMIN_PASSWORD = "COLOQUE_SUA_SENHA_AQUI";
 
 const sessoesAdmin = new Map();
 
-
-// -----------------------------------------------------
-// LER COOKIE
-// -----------------------------------------------------
-
 function pegarCookie(req, nome) {
-
     const cookies = req.headers.cookie;
 
-    if (!cookies) {
-        return null;
-    }
+    if (!cookies) return null;
 
-    const partes = cookies.split(';');
-
-    for (const parte of partes) {
-
-        const [chave, ...valor] =
-            parte.trim().split('=');
+    for (const parte of cookies.split(";")) {
+        const [chave, ...valor] = parte.trim().split("=");
 
         if (chave === nome) {
-
-            return decodeURIComponent(
-                valor.join('=')
-            );
-
+            return decodeURIComponent(valor.join("="));
         }
-
     }
 
     return null;
 }
 
-
-// -----------------------------------------------------
-// MIDDLEWARE ADMIN
-// -----------------------------------------------------
-
 function verificarAdmin(req, res, next) {
 
-    const token =
-        pegarCookie(
-            req,
-            'pop_admin_session'
-        );
+    const token = pegarCookie(
+        req,
+        "pop_admin_session"
+    );
 
-    if (!token) {
+    if (!token || !sessoesAdmin.has(token)) {
 
         return res.status(401).json({
-            erro: 'Não autorizado.'
+            erro: "Não autorizado."
         });
 
     }
-
-
-    const sessao =
-        sessoesAdmin.get(token);
-
-
-    if (!sessao) {
-
-        return res.status(401).json({
-            erro: 'Sessão de administrador inválida.'
-        });
-
-    }
-
-
-    // sessão válida
 
     next();
-
 }
 
 
-/* =====================================================
-   LOGIN DO ADMIN
-===================================================== */
+// LOGIN
+app.post("/admin/login", (req, res) => {
 
-/*
-   Coloque no Render:
+    const { usuario, senha } = req.body;
 
-   ADMIN_PASSWORD=sua_senha_aqui
+    if (
+        usuario !== ADMIN_USER ||
+        senha !== ADMIN_PASSWORD
+    ) {
 
-*/
-
-app.post(
-    '/admin/login',
-    (req, res) => {
-
-        const { senha } = req.body;
-
-
-        if (
-            !senha ||
-            senha !== process.env.ADMIN_PASSWORD
-        ) {
-
-            return res.status(401).json({
-                erro: 'Senha incorreta.'
-            });
-
-        }
-
-
-        const token =
-            crypto.randomBytes(32)
-                .toString('hex');
-
-
-        sessoesAdmin.set(
-            token,
-            {
-                criadoEm: Date.now()
-            }
-        );
-
-
-        res.setHeader(
-            'Set-Cookie',
-            `pop_admin_session=${token}; HttpOnly; Secure; SameSite=None; Path=/`
-        );
-
-
-        res.json({
-            sucesso: true
+        return res.status(401).json({
+            erro: "Usuário ou senha incorretos."
         });
 
     }
-);
+
+    const token = crypto
+        .randomBytes(32)
+        .toString("hex");
+
+    sessoesAdmin.set(token, {
+        criadoEm: Date.now()
+    });
+
+    res.setHeader(
+        "Set-Cookie",
+        `pop_admin_session=${token}; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=86400`
+    );
+
+    res.json({
+        sucesso: true
+    });
+
+});
 
 
-/* =====================================================
-   LOGOUT
-===================================================== */
+// VERIFICAR SE ESTÁ LOGADO
+app.get("/admin/status", (req, res) => {
 
-app.post(
-    '/admin/logout',
-    (req, res) => {
+    const token = pegarCookie(
+        req,
+        "pop_admin_session"
+    );
 
-        const token =
-            pegarCookie(
-                req,
-                'pop_admin_session'
-            );
+    res.json({
+        logado:
+            !!token &&
+            sessoesAdmin.has(token)
+    });
 
-
-        if (token) {
-
-            sessoesAdmin.delete(token);
-
-        }
+});
 
 
-        res.setHeader(
-            'Set-Cookie',
-            'pop_admin_session=; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=0'
-        );
+// LOGOUT
+app.post("/admin/logout", (req, res) => {
 
+    const token = pegarCookie(
+        req,
+        "pop_admin_session"
+    );
 
-        res.json({
-            sucesso: true
-        });
-
+    if (token) {
+        sessoesAdmin.delete(token);
     }
-);
+
+    res.setHeader(
+        "Set-Cookie",
+        "pop_admin_session=; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=0"
+    );
+
+    res.json({
+        sucesso: true
+    });
+
+});
 
 
-/* =====================================================
-   GET — LISTAR CONTEÚDOS
-===================================================== */
-
-app.get(
-    '/rede-social',
-    async (req, res) => {
-
-        try {
-
-            const [posts] =
-                await pool.query(`
-                    SELECT
-                        id,
-                        tipo,
-                        titulo,
-                        descricao,
-                        tema,
-                        url,
-                        thumbnail,
-                        criado_em
-
-                    FROM rede_social
-
-                    ORDER BY criado_em DESC
-                `);
+// =====================================================
+// APROFUNDAR-SE — REDE SOCIAL
+// =====================================================
 
 
-            res.json(posts);
+// PEGAR POSTS
+// Público — qualquer pessoa pode ver
+app.get("/rede-social", async (req, res) => {
 
+    try {
 
-        } catch (erro) {
-
-            console.error(
-                'Erro ao buscar rede social:',
-                erro
-            );
-
-
-            res.status(500).json({
-                erro: 'Erro ao buscar conteúdos.'
-            });
-
-        }
-
-    }
-);
-
-
-/* =====================================================
-   POST — QUALQUER PESSOA PODE PUBLICAR
-===================================================== */
-
-app.post(
-    '/rede-social',
-    async (req, res) => {
-
-        try {
-
-            const {
+        const [posts] = await pool.query(`
+            SELECT
+                id,
                 tipo,
                 titulo,
                 descricao,
                 tema,
-                url
-            } = req.body;
+                url,
+                thumbnail,
+                criado_em
+            FROM rede_social
+            ORDER BY criado_em DESC
+        `);
 
+        res.json(posts);
 
-            if (!titulo || !url) {
+    } catch (erro) {
 
-                return res.status(400).json({
-                    erro:
-                        'Título e link são obrigatórios.'
-                });
+        console.error(
+            "Erro ao buscar rede social:",
+            erro
+        );
 
-            }
+        res.status(500).json({
+            erro: "Erro ao buscar conteúdos."
+        });
 
+    }
 
-            /* -----------------------------------------
-               TENTAR DESCOBRIR THUMBNAIL
-            ----------------------------------------- */
+});
 
-            let thumbnail = null;
 
+// CRIAR POST
+// Público — qualquer pessoa pode postar
+app.post("/rede-social", async (req, res) => {
 
-            // YouTube
+    try {
 
-            if (
-                tipo === 'youtube'
-            ) {
+        const {
+            tipo,
+            titulo,
+            descricao,
+            tema,
+            url
+        } = req.body;
 
-                try {
+        if (!titulo || !url) {
 
-                    const u =
-                        new URL(url);
-
-
-                    let videoId = null;
-
-
-                    if (
-                        u.hostname.includes(
-                            'youtu.be'
-                        )
-                    ) {
-
-                        videoId =
-                            u.pathname
-                                .replace('/', '')
-                                .split('/')[0];
-
-                    }
-
-
-                    if (
-                        u.hostname.includes(
-                            'youtube.com'
-                        )
-                    ) {
-
-                        videoId =
-                            u.searchParams
-                                .get('v');
-
-                    }
-
-
-                    if (
-                        !videoId &&
-                        u.pathname.includes(
-                            '/shorts/'
-                        )
-                    ) {
-
-                        videoId =
-                            u.pathname
-                                .split('/shorts/')[1]
-                                .split('/')[0];
-
-                    }
-
-
-                    if (videoId) {
-
-                        thumbnail =
-                            `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
-
-                    }
-
-                } catch (erro) {
-
-                    console.log(
-                        'Não foi possível identificar YouTube:',
-                        erro
-                    );
-
-                }
-
-            }
-
-
-            /* -----------------------------------------
-               TIKTOK — TENTAR OEMBED
-            ----------------------------------------- */
-
-            if (
-                tipo === 'tiktok' &&
-                !thumbnail
-            ) {
-
-                try {
-
-                    const resposta =
-                        await fetch(
-                            `https://www.tiktok.com/oembed?url=${encodeURIComponent(url)}`
-                        );
-
-
-                    if (resposta.ok) {
-
-                        const dados =
-                            await resposta.json();
-
-
-                        thumbnail =
-                            dados.thumbnail_url ||
-                            null;
-
-                    }
-
-                } catch (erro) {
-
-                    console.log(
-                        'Thumbnail TikTok indisponível:',
-                        erro
-                    );
-
-                }
-
-            }
-
-
-            /* -----------------------------------------
-               SALVAR
-            ----------------------------------------- */
-
-            const [resultado] =
-                await pool.query(
-                    `
-                    INSERT INTO rede_social
-                    (
-                        tipo,
-                        titulo,
-                        descricao,
-                        tema,
-                        url,
-                        thumbnail
-                    )
-
-                    VALUES (?, ?, ?, ?, ?, ?)
-                    `,
-                    [
-                        tipo || 'outro',
-                        titulo,
-                        descricao || null,
-                        tema || null,
-                        url,
-                        thumbnail
-                    ]
-                );
-
-
-            res.status(201).json({
-
-                sucesso: true,
-
-                id: resultado.insertId,
-
-                thumbnail
-
-            });
-
-
-        } catch (erro) {
-
-            console.error(
-                'Erro ao publicar na rede social:',
-                erro
-            );
-
-
-            res.status(500).json({
-                erro: 'Erro ao publicar conteúdo.'
+            return res.status(400).json({
+                erro:
+                    "Título e link são obrigatórios."
             });
 
         }
 
+        let thumbnail = null;
+
+
+        // YOUTUBE
+        if (tipo === "youtube") {
+
+            try {
+
+                const u = new URL(url);
+
+                let videoId = null;
+
+                if (
+                    u.hostname.includes("youtu.be")
+                ) {
+
+                    videoId =
+                        u.pathname
+                            .replace("/", "")
+                            .split("/")[0];
+
+                }
+
+                if (
+                    u.hostname.includes("youtube.com")
+                ) {
+
+                    videoId =
+                        u.searchParams.get("v");
+
+                }
+
+                if (
+                    !videoId &&
+                    u.pathname.includes("/shorts/")
+                ) {
+
+                    videoId =
+                        u.pathname
+                            .split("/shorts/")[1]
+                            .split("/")[0];
+
+                }
+
+                if (videoId) {
+
+                    thumbnail =
+                        `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+
+                }
+
+            } catch (erro) {
+
+                console.log(
+                    "Erro ao identificar YouTube:",
+                    erro
+                );
+
+            }
+
+        }
+
+
+        // TIKTOK
+        if (
+            tipo === "tiktok" &&
+            !thumbnail
+        ) {
+
+            try {
+
+                const resposta = await fetch(
+                    `https://www.tiktok.com/oembed?url=${encodeURIComponent(url)}`
+                );
+
+                if (resposta.ok) {
+
+                    const dados =
+                        await resposta.json();
+
+                    thumbnail =
+                        dados.thumbnail_url ||
+                        null;
+
+                }
+
+            } catch (erro) {
+
+                console.log(
+                    "Thumbnail TikTok indisponível:",
+                    erro
+                );
+
+            }
+
+        }
+
+
+        // SALVAR NO BANCO
+        const [resultado] =
+            await pool.query(
+                `
+                INSERT INTO rede_social
+                (
+                    tipo,
+                    titulo,
+                    descricao,
+                    tema,
+                    url,
+                    thumbnail
+                )
+                VALUES (?, ?, ?, ?, ?, ?)
+                `,
+                [
+                    tipo || "outro",
+                    titulo,
+                    descricao || null,
+                    tema || null,
+                    url,
+                    thumbnail
+                ]
+            );
+
+
+        res.status(201).json({
+
+            sucesso: true,
+
+            id: resultado.insertId,
+
+            thumbnail
+
+        });
+
+    } catch (erro) {
+
+        console.error(
+            "Erro ao publicar:",
+            erro
+        );
+
+        res.status(500).json({
+            erro:
+                "Erro ao publicar conteúdo."
+        });
+
     }
-);
+
+});
 
 
-/* =====================================================
-   DELETE — SOMENTE ADMIN
-===================================================== */
-
+// EXCLUIR POST
+// SOMENTE ADMIN
 app.delete(
-    '/rede-social/:id',
+    "/rede-social/:id",
     verificarAdmin,
     async (req, res) => {
 
@@ -544,15 +446,13 @@ app.delete(
             const id =
                 Number(req.params.id);
 
-
             if (!Number.isInteger(id)) {
 
                 return res.status(400).json({
-                    erro: 'ID inválido.'
+                    erro: "ID inválido."
                 });
 
             }
-
 
             const [resultado] =
                 await pool.query(
@@ -563,33 +463,31 @@ app.delete(
                     [id]
                 );
 
-
             if (
                 resultado.affectedRows === 0
             ) {
 
                 return res.status(404).json({
-                    erro: 'Conteúdo não encontrado.'
+                    erro:
+                        "Conteúdo não encontrado."
                 });
 
             }
-
 
             res.json({
                 sucesso: true
             });
 
-
         } catch (erro) {
 
             console.error(
-                'Erro ao excluir conteúdo:',
+                "Erro ao excluir:",
                 erro
             );
 
-
             res.status(500).json({
-                erro: 'Erro ao excluir conteúdo.'
+                erro:
+                    "Erro ao excluir conteúdo."
             });
 
         }
